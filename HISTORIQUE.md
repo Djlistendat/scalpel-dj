@@ -1,13 +1,114 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **54 versions publiées** en 24 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **55 versions publiées** en 27 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.61 BETA — 1er décembre 2026
+
+**Version BETA**, comme la 1.60. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Limiteur du master à trois caractères, mesuré face à Serato** : Pendant un enchaînement, deux sons à fond
+  dépassent le maximum de 4 à 6 dB et le limiteur du master doit les baisser. Mesuré face à Serato DJ Pro, sur la même
+  paire de sons : Serato laisse l’enchaînement monter de 3,7 dB au-dessus d’un son seul en écrasant les crêtes
+  (distorsion à 23 dB sous le son dans les aigus). Aucun limiteur ne peut être à la fois aussi fort et sans distorsion
+  : il faut choisir. Le limiteur a maintenant trois caractères (Réglages → Sortie audio → Master) : Propre (+1 dB,
+  distorsion à 36 dB sous le son), Équilibré (+2,6 dB, 26 dB sous le son : plus propre que Serato, réglage d’origine),
+  Fort (+3,5 dB, comme Serato). Un son seul garde son volume dans les trois.
+- **La page ne se fige plus toutes les 20 secondes** : Même sans rien jouer, la page s’arrêtait 130 à 235 ms environ
+  toutes les 20 secondes : chaque comparaison d’empreintes faite en arrière-plan (pour proposer les versions d’un même
+  son) refaisait les propositions de toute la bibliothèque, puis réécrivait d’un bloc toutes les comparaisons gardées.
+  Pendant ce temps, la table, les LED et PLAY attendaient. Maintenant seule la fiche des sons comparés est refaite, et
+  seules les comparaisons nouvelles sont écrites. Mesuré sur batterie, platines vides : plus aucun arrêt au-dessus de
+  42 ms en 2 minutes. Aussi : chaque texte répété de la bibliothèque (format, dossier, artiste, album, genre…) n’est
+  plus gardé qu’en un exemplaire (mémoire de la page : 164 Mo au lieu de 223), et les premiers chiffres et la forme
+  d’onde des stems sont faits par petits morceaux au premier chargement.
+- **Stems relus du disque : le vrai morceau, plus sa copie compressée** : Un son déjà séparé retrouve ses stems sur le
+  disque, où ils sont gardés compressés (Opus, 160 kbit/s). Avec le réglage « Quand tu coupes un stem » sur « La somme
+  des autres », toucher un potard du Stems EQ faisait jouer la somme de ces stems compressés : mesuré sur des sons
+  joués en soirée, c’est le morceau en qualité 160 kbit/s (aigus abîmés au-dessus de 4 kHz). Maintenant, avec des
+  stems relus du disque, la platine joue toujours le vrai morceau moins ce que tu coupes. Des stems calculés pendant
+  la soirée suivent ton réglage, comme avant.
+- **Pochettes géantes réduites avant d’être dessinées** : Certaines pochettes font 2 500 × 2 500 pixels. À chaque
+  chargement, la page la décodait en entier puis la recopiait pixel par pixel pour le disque de la platine, qui n’en
+  montre pas plus de 500 : sur batterie, 440 ms de page figée pour une seule pochette. Elle est maintenant décodée et
+  réduite à 512 pixels hors de la page, et le disque garde la même image.
+- **Moins de mémoire jetée pendant le calcul des stems** : Pendant que les stems d’un son se calculent, deux calculs
+  de la page (le grave de la batterie pour le mode « basse + kick », et la forme d’onde des stems) jetaient des
+  centaines de Mo de mémoire par son ; la page devait sans cesse faire le ménage, ce qui la gèle par moments, d’autant
+  plus longtemps qu’elle est grosse (1 Go avec une grosse bibliothèque). Ils n’en jettent presque plus, avec
+  exactement le même résultat : deux fois moins de ménages mesurés pendant les stems.
+- **Moins de page figée après chaque chargement** : Mesuré sur batterie avec une bibliothèque de 44 000 sons, à chaque
+  chargement : la platine refaisait ses 8 pads dix à douze fois en relisant la page à chaque pad (jusqu’à 120 ms
+  figées) ; l’analyse enregistrée d’un seul son faisait refiltrer et retrier toute la bibliothèque (60 à 80 ms) ;
+  toutes les lignes visibles de la liste étaient refaites ; la liste et les suggestions relisaient leur position au
+  mauvais moment (17 ms à chaque fois). Maintenant : pads et tête de la platine refaits une fois par image, le son
+  changé seulement remis à sa place dans la liste (même ordre qu’un tri complet), seules les lignes qui changent
+  refaites, positions gardées. Pendant ce temps, les messages de la table attendaient derrière. Et quand seul un
+  bouton changeait d’image (le point des stems qui clignote pendant leur calcul), toute l’image du haut de l’écran
+  était refaite et renvoyée, une vingtaine de fois par seconde : maintenant seul ce bouton part. Pendant la lecture,
+  la page jette sept fois moins de mémoire, ce qui laisse moins de travail au grand ménage de la mémoire, qui fige
+  tout. Et la page ne garde plus sa propre copie des stems (plus de 200 Mo pour un son de 5 min) : le processus qui
+  les calcule les garde et la page les relit par petits morceaux. Mesuré sur batterie, 12 chargements : 3 moments
+  figés (0,4 s en tout) au lieu de 15 (1,7 s).
+- **Le journal de soirée note le travail du limiteur** : Toutes les 30 s, le journal de soirée note combien de temps
+  le limiteur du master a baissé le son de plus de 1, 3 et 6 dB, et sa plus forte baisse ; au-delà de 6 dB, un
+  événement à part. La prochaine fois que le son semble saturer, le journal dira si c’était lui.
+
+<details><summary>In English (December 1, 2026)</summary>
+
+BETA version, like 1.60. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **Master limiter with three characters, measured against Serato**: During a transition, two tracks at full go 4 to 6
+  dB over the maximum and the master limiter has to bring them down. Measured against Serato DJ Pro on the same pair
+  of tracks: Serato lets the transition rise 3.7 dB above a single track by crushing the peaks (distortion 23 dB below
+  the sound in the highs). No limiter can be both that loud and free of distortion: you have to choose. The limiter
+  now has three characters (Settings → Audio output → Master): Clean (+1 dB, distortion 36 dB below the sound),
+  Balanced (+2.6 dB, 26 dB below the sound: cleaner than Serato, the default), Strong (+3.5 dB, like Serato). A single
+  track keeps its volume in all three.
+- **The page no longer freezes every 20 seconds**: Even with nothing playing, the page stopped for about 130 to 235 ms
+  every 20 seconds: each fingerprint comparison done in the background (to suggest versions of the same track) rebuilt
+  the suggestions for the whole library, then rewrote all saved comparisons in one go. Meanwhile the controller, its
+  LEDs and PLAY had to wait. Now only the entries of the compared tracks are rebuilt, and only new comparisons are
+  written. Measured on battery, decks empty: no stop above 42 ms in 2 minutes. Also: each repeated piece of library
+  text (format, folder, artist, album, genre…) is now kept only once (page memory: 164 MB instead of 223), and the
+  first digits and the stems waveform are built in small pieces on the first load.
+- **Stems read back from disk: the real track, not its compressed copy**: A track already separated finds its stems on
+  disk, where they are kept compressed (Opus, 160 kbit/s). With “When you cut a stem” set to “The sum of the others”,
+  touching a Stems EQ knob made the deck play the sum of these compressed stems: measured on tracks played at a gig,
+  that is the track at 160 kbit/s quality (damaged highs above 4 kHz). Now, with stems read back from disk, the deck
+  always plays the real track minus what you cut. Stems computed during the night follow your setting, as before.
+- **Giant cover art reduced before being drawn**: Some cover art is 2,500 × 2,500 pixels. At every load, the page
+  decoded it whole and then copied it pixel by pixel for the deck’s platter, which shows no more than 500: on battery,
+  440 ms of frozen page for a single cover. It is now decoded and reduced to 512 pixels outside the page, and the
+  platter shows the same picture.
+- **Less memory thrown away while stems are computed**: While a track’s stems are being computed, two calculations in
+  the page (the drum low end for “bass + kick” mode, and the stems waveform) threw away hundreds of MB of memory per
+  track; the page had to clean up constantly, which freezes it at times, the longer the bigger it is (1 GB with a big
+  library). They now throw away almost nothing, with exactly the same result: half as many clean-ups measured during
+  stems.
+- **Less page freezing after each load**: Measured on battery with a 44,000-track library, on every load: the deck
+  redrew its 8 pads ten to twelve times, re-reading the page for each pad (up to 120 ms frozen); the saved analysis of
+  a single track made the whole library get re-filtered and re-sorted (60 to 80 ms); every visible row of the list was
+  rebuilt; the list and the suggestions read their scroll position at the wrong moment (17 ms each time). Now: the
+  deck pads and header are redrawn once per frame, the changed track is just moved to its place in the list (same
+  order as a full sort), only rows that change are rebuilt, scroll positions are kept. Meanwhile, messages from your
+  controller were waiting behind all this. And when a single button changed its image (the stems dot blinking while
+  they compute), the whole top-of-screen image was rebuilt and resent, about twenty times a second: now only that
+  button is sent. During playback the page throws away seven times less memory, which leaves less work for the big
+  memory clean-up that freezes everything. And the page no longer keeps its own copy of the stems (more than 200 MB
+  for a 5-minute track): the process that computes them keeps them and the page reads them back in small pieces.
+  Measured on battery, 12 loads: 3 freezes (0.4 s in total) instead of 15 (1.7 s).
+- **The night log records how hard the limiter worked**: Every 30 s, the night log records how long the master limiter
+  cut the sound by more than 1, 3 and 6 dB, and its biggest cut; beyond 6 dB, a separate event. Next time the sound
+  seems to saturate, the log will say whether it was the limiter.
+
+</details>
 
 ## 1.60 BETA — 28 novembre 2026
 
