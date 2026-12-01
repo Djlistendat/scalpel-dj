@@ -79,12 +79,12 @@ Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](
 
 ## Historique des versions
 
-**54 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
+**55 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
 
+- **[1.61 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.61)** (1er décembre 2026) : Limiteur du master à trois caractères, mesuré face à Serato · La page ne se fige plus toutes les 20 secondes · Stems relus du disque : le vrai morceau, plus sa copie compressée
 - **[1.60 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.60)** (28 novembre 2026) : Pack Voix : la voix du micro s’achète une fois · Un son chargé sur une platine qui joue part tout de suite · Deux ordinateurs sur la même table
 - **[1.59 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.59)** (23 novembre 2026) : La REV7 n’est plus prise pour une table de scratch
 - **[1.58 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.58)** (23 novembre 2026) : Les plateaux de la REV7 répondent
-- **[1.57 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.57)** (22 novembre 2026) : L’app ne se ferme plus toute seule
 
 **[Tout l'historique, version par version →](HISTORIQUE.md)**
 
