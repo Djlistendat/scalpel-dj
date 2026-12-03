@@ -6,7 +6,7 @@ Logiciel DJ gratuit (sauf le Pack Voix) pour Mac avec puce Apple (M1 ou plus ré
 DJ Pro se charge toute seule (sons, crates, cues, boucles, grilles, historique, pads du sampler), sans la copier ni la
 modifier, et tout marche sans Internet.
 
-**[⬇ Télécharger Scalpel DJ pour Mac (1,2 Go)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)** · [Le site](https://djlistendat.github.io/scalpel-dj/)
+**[⬇ Télécharger Scalpel DJ pour Mac (1,3 Go)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)** · [Le site](https://djlistendat.github.io/scalpel-dj/)
 
 ## Ce que les DJ demandent à Serato depuis 2006
 
@@ -46,7 +46,7 @@ Chaque demande a été relue sur le forum de Serato, et cherchée dans toutes se
 
 | | Scalpel DJ | Serato DJ Pro |
 |---|---|---|
-| Prix | **Gratuit** (Pack Voix : 49,90 €, une fois) | 299 $ ou 11,99 $ par mois (ou offert avec une table qui le débloque) |
+| Prix | **Gratuit** (Pack Voix : 39,90 €, une fois) | 299 $ ou 11,99 $ par mois (ou offert avec une table qui le débloque) |
 | Key lock de haute qualité | **Inclus** | Pitch 'n Time : extension payante (DJ Suite, 499 $ ou 14,99 $ par mois) |
 | DVS (vinyles et CDJ en timecode) | **Inclus** (à tester) | Extension payante (DJ Suite), offerte avec certaines tables |
 | Processeur, deux platines, MacBook Air M1 (app + affichage de macOS) | **72 %** | 81 % |
@@ -56,7 +56,7 @@ DDJ-REV5 branchée, deux platines en lecture ([notes de la 1.03](https://github.
 
 ## Télécharger
 
-**[⬇ Scalpel DJ pour Mac (1,2 Go)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)**
+**[⬇ Scalpel DJ pour Mac (1,3 Go)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)**
 
 Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](https://github.com/Djlistendat/scalpel-dj/releases), et ce que chacune apporte dans l'[historique](HISTORIQUE.md).
 
@@ -79,19 +79,19 @@ Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](
 
 ## Historique des versions
 
-**55 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
+**56 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
 
+- **[1.63 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.63)** (2 décembre 2026) : ScalpelSense : les parties de chaque son (à tester) · ScalpelSense dans la bibliothèque : l’aperçu de chaque son (à tester) · ScalpelSlicer : jouer avec les parties et les tranches (à tester) · ScalpelPhrase : tes gestes partent au début de la phrase (à tester) · ScalpelFilter : des effets sur le potard FILTER, et le filtre par stem (à tester) · Les boutons de ta table, au choix (à tester) · Grilles plus justes sur les sons que Serato n’a pas analysés · Pack Voix : 39,90 € au lieu de 49,90 €
 - **[1.61 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.61)** (1er décembre 2026) : Limiteur du master à trois caractères, mesuré face à Serato · La page ne se fige plus toutes les 20 secondes · Stems relus du disque : le vrai morceau, plus sa copie compressée
 - **[1.60 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.60)** (28 novembre 2026) : Pack Voix : la voix du micro s’achète une fois · Un son chargé sur une platine qui joue part tout de suite · Deux ordinateurs sur la même table
 - **[1.59 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.59)** (23 novembre 2026) : La REV7 n’est plus prise pour une table de scratch
-- **[1.58 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.58)** (23 novembre 2026) : Les plateaux de la REV7 répondent
 
 **[Tout l'historique, version par version →](HISTORIQUE.md)**
 
 ## Bon à savoir
 
 - C'est gratuit, sauf le **Pack Voix** : la voie MICRO · AUTOTUNE (autotune live, écho et réverb calés sur le tempo,
-  anti-larsen) s'achète une fois, 49,90 €, avec 15 minutes d'essai par jour. Rien ne passe par Internet : tout marche
+  anti-larsen) s'achète une fois, 39,90 €, avec 15 minutes d'essai par jour. Rien ne passe par Internet : tout marche
   sans Wi-Fi en club.
 - Scalpel DJ n'écrit ni dans tes sons ni dans les fichiers de Serato. Rouvre Serato quand tu veux : tout y est comme
   avant. Seule exception, à ta demande : « Ranger ma bibliothèque » déplace des sons d'un disque à l'autre et met
@@ -106,9 +106,9 @@ Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](
 
 **Since 2006, DJs have been asking Serato for things. Still nothing. It's all in Scalpel DJ. Free (except the Voice Pack).**
 
-A free DJ app (except the Voice Pack: live autotune mic, €49.90 once, 15-minute daily trial) for Apple Silicon Macs (M1 or later). Your Serato DJ Pro library loads by itself (tracks, crates, cues,
+A free DJ app (except the Voice Pack: live autotune mic, €39.90 once, 15-minute daily trial) for Apple Silicon Macs (M1 or later). Your Serato DJ Pro library loads by itself (tracks, crates, cues,
 loops, grids, history, sampler pads), without copying or changing it, and everything works offline.
-[Download the latest version (1.2 GB)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip).
+[Download the latest version (1.3 GB)](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip).
 
 What DJs have asked Serato for on its forum, still missing in Serato DJ Pro 5.0.0, and in Scalpel DJ:
 
