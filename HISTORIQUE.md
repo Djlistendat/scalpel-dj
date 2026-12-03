@@ -1,13 +1,127 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **55 versions publiées** en 27 jours, plus de 80 versions de
-travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52) ne sont jamais sorties seules : leurs nouveautés sont
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **56 versions publiées** en 28 jours, plus de 80 versions de
+travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.63 BETA — 2 décembre 2026
+
+**Version BETA**, comme la 1.61. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+Les nouveautés de la 1.62, jamais sortie seule, sont ici.
+
+- **ScalpelSense : les parties de chaque son (à tester)** : Scalpel DJ repère les parties de chaque son à l’analyse :
+  intro, couplet, pré-refrain, refrain, pont, montée, drop, break, outro… (13 sortes). Leur nom est écrit sur la forme
+  d’onde, une bande de couleur au-dessus de la vue d’ensemble montre tout le morceau, et le disque dit la partie en
+  cours et les mesures qui lui restent. Tu peux retoucher une partie à la main (sorte, longueur, couper, retirer) et
+  choisir la couleur de chaque sorte. Cues posés tout seuls : un son sans aucun cue reçoit les débuts de ses parties
+  sur ses pads, d’après des règles que tu règles pad par pad (« pad 1 : le premier drop, sinon le premier refrain »,
+  mesures avant, boucle), sur 16 pads en deux banques ; tes cues ne sont jamais écrasés. « Apprendre de mes cues »
+  tire ces règles d’une crate où tu as déjà posé les tiens. Mesuré sur 260 sons à hot cues posés à la main : une
+  frontière trouvée tombe sur 48 % de ces cues, contre 9 % au hasard. Les noms « couplet » et « refrain » n’ont pas pu
+  être mesurés et peuvent se tromper, surtout sur un son dont le beat ne change pas. Réglages → Platines.
+- **ScalpelSense dans la bibliothèque : l’aperçu de chaque son (à tester)** : Nouvelle colonne Aperçu : une petite
+  forme d’onde aux couleurs des parties, pour voir d’un coup d’œil où sont l’intro, les refrains et les breaks avant
+  de charger ; un clic dessus lance la pré-écoute à cet endroit. La liste peut se trier par ressemblance de son avec
+  le morceau choisi, et le panneau Suggestions peut partir du son d’une platine ou du morceau choisi. L’aperçu d’un
+  son apparaît après son analyse (au premier chargement, ou clic droit → Analyser).
+- **ScalpelSlicer : jouer avec les parties et les tranches (à tester)** : Un clic sur une partie, dans la bande
+  au-dessus de la vue d’ensemble, y envoie la platine au même temps de la mesure : le mix avec l’autre platine reste
+  calé. ⌥ clic : la partie tourne en boucle. Clic droit : la liste des parties, que tu réarranges en glissant les
+  lignes (la platine suit ton ordre, pile sur la mesure). Sur la table : un second appui sur HOT CUE met les parties
+  sur les huit pads (SHIFT + pad : en boucle ; PARAMETER ◀ ▶ : partie d’avant ou d’après). Un second appui sur ROLL
+  donne la découpe classique : la mesure ou la phrase en cours coupée en huit tranches sur les pads, affichées sur la
+  forme d’onde. Un bouton Automix, au pied de la bibliothèque, enchaîne le son suivant ; il n’est jamais allumé tout
+  seul.
+- **ScalpelPhrase : tes gestes partent au début de la phrase (à tester)** : ScalpelPhrase allumé (clic droit sur le
+  bouton Q, ou Réglages → Platines), un geste fait sur une platine qui joue attend le début de la phrase suivante :
+  couper ou rendre un stem, boucle, hot cue, effet de stems, boucle gardée, saut de partie. Le pad clignote en
+  attendant, un second appui annule. Une platine lancée pendant que l’autre joue part pour que ses parties tombent sur
+  celles de l’autre ; ‹ › la décale d’une mesure. Le Phrase Meter, entre les formes d’onde, montre où en est la phrase
+  de chaque platine (vert quand elles finissent ensemble). Maj + un geste le pré-déclenche pour la fin de la partie en
+  cours, même ScalpelPhrase coupé (PLAY, pads, LOOP, stems). Clic droit sur LOOP : boucle sur la partie ou la phrase.
+  Clic droit sur SYNC : SYNC à la phrase. Les phrases suivent le morceau : quand une partie ne fait pas un nombre rond
+  de phrases, ou qu’une mesure est décalée, le compte repart au bon endroit. Coupé d’origine.
+- **ScalpelFilter : des effets sur le potard FILTER, et le filtre par stem (à tester)** : Le potard FILTER de chaque
+  voie peut mener, à la place du filtre ou avec lui : Space (réverbération), Dub Echo (écho calé sur le tempo), Sweep,
+  Noise (bruit pour les montées), Crush, Pulse (son haché au tempo). Avec les stems du morceau : Vocal Pass, Instru
+  Pass, Drum Pass et Melody Pass effacent peu à peu tout sauf le stem gardé, et « Filtrer seulement » applique le
+  filtre et son effet aux seuls stems que tu coches (par exemple tout sauf la voix), aussi en key lock. L’effet et le
+  choix des stems se règlent pour toutes les voies ou voie par voie. Potard au milieu : rien ne change. Clic droit sur
+  un potard FILTER de la table à l’écran, menu des formes d’onde, ou Réglages → Table et stems.
+- **Les boutons de ta table, au choix (à tester)** : Réglages → Contrôleur → « Tes boutons pour ScalpelSense, Phrase,
+  Slicer et Filter » : choisis une action (PHRASE, pré-déclencher PLAY, partie en boucle, partie suivante, banque de
+  cues…), appuie sur le bouton de ta table qui doit la faire, c’est appris. Marche avec n’importe quelle table
+  reconnue ; un bouton appris ne fait plus son ancienne action tant que tu ne l’as pas rendu.
+- **Grilles plus justes sur les sons que Serato n’a pas analysés** : Pour poser la grille d’un son sans grille de
+  Serato, Scalpel DJ écoute maintenant les temps avec un modèle qui a appris à les entendre (Beat This!, université de
+  Linz, libre) et garde son propre calcul pour le tempo et le 1 de la mesure. Mesuré sur 154 sons de bouyon, de shatta
+  et de dancehall, face aux grilles de Serato 5 : 137 grilles justes au lieu de 113. Le calcul prend quelques secondes
+  de plus au premier chargement d’un tel son, une seule fois. Rien ne change pour un son qui a déjà la grille de
+  Serato. Réglages → Platines pour le couper.
+- **Pack Voix : 39,90 € au lieu de 49,90 €** : Le Pack Voix (autotune en direct, écho et reverb calés sur le tempo,
+  anti-larsen) passe à 39,90 €, en une fois. L’essai de 15 minutes par jour reste. Une clé déjà achetée reste valable.
+
+<details><summary>In English (December 2, 2026)</summary>
+
+BETA version, like 1.61. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing. The 1.62 changes, never released on its own, are included.
+
+- **ScalpelSense: the sections of every track (to be tested)**: Scalpel DJ now finds the sections of every track
+  during analysis: intro, verse, pre-chorus, chorus, bridge, build, drop, break, outro… (13 kinds). Their names are
+  written on the waveform, a colored strip above the overview shows the whole track, and the platter tells the current
+  section and the bars it has left. You can edit a section by hand (kind, length, split, remove) and pick a color for
+  each kind. Automatic cues: a track with no cue at all gets the starts of its sections on its pads, following rules
+  you set pad by pad (“pad 1: the first drop, otherwise the first chorus”, bars before, loop), over 16 pads in two
+  banks; your own cues are never overwritten. “Learn from my cues” builds these rules from a crate where you already
+  set yours. Measured on 260 tracks with hand-set hot cues: a boundary found lands on 48% of those cues, against 9% by
+  chance. The names “verse” and “chorus” could not be measured and can be wrong, mostly on a track whose beat never
+  changes. Settings → Decks.
+- **ScalpelSense in the library: a preview of every track (to be tested)**: New Preview column: a small waveform in
+  the colors of the sections, to see at a glance where the intro, the choruses and the breaks are before loading; a
+  click on it starts the preview at that spot. The list can be sorted by sound similarity to the selected track, and
+  the Suggestions panel can start from the sound of a deck or of the selected track. The preview of a track shows up
+  after its analysis (on first load, or right-click → Analyze).
+- **ScalpelSlicer: play with sections and slices (to be tested)**: A click on a section, in the strip above the
+  overview, sends the deck there on the same beat of the bar: the mix with the other deck stays in time. ⌥ click: the
+  section loops. Right-click: the list of sections, which you rearrange by dragging the rows (the deck follows your
+  order, right on the bar). On the controller: a second press on HOT CUE puts the sections on the eight pads (SHIFT +
+  pad: looped; PARAMETER ◀ ▶: previous or next section). A second press on ROLL gives the classic slicer: the current
+  bar or phrase cut into eight slices on the pads, shown on the waveform. An Automix button, at the bottom of the
+  library, chains the next track; it is never on by itself.
+- **ScalpelPhrase: your moves start on the phrase (to be tested)**: With ScalpelPhrase on (right-click the Q button,
+  or Settings → Decks), a move made on a playing deck waits for the start of the next phrase: muting or bringing back
+  a stem, loop, hot cue, stem effect, saved loop, section jump. The pad blinks while it waits, a second press cancels.
+  A deck started while the other one plays leaves so that its sections land on the other deck’s; ‹ › shifts it by one
+  bar. The Phrase Meter, between the waveforms, shows where each deck is in its phrase (green when they end together).
+  Shift + a move pre-triggers it for the end of the current section, even with ScalpelPhrase off (PLAY, pads, LOOP,
+  stems). Right-click on LOOP: loop the section or the phrase. Right-click on SYNC: phrase SYNC. Phrases follow the
+  track: when a section is not a round number of phrases, or a bar is shifted, the count restarts at the right place.
+  Off by default.
+- **ScalpelFilter: effects on the FILTER knob, and the filter per stem (to be tested)**: The FILTER knob of each
+  channel can drive, instead of the filter or along with it: Space (reverb), Dub Echo (tempo-synced echo), Sweep,
+  Noise (for build-ups), Crush, Pulse (sound chopped in time). With the stems of the track: Vocal Pass, Instru Pass,
+  Drum Pass and Melody Pass gradually remove everything but the stem that is kept, and “Filter only” applies the
+  filter and its effect only to the stems you tick (for instance everything but the vocals), with key lock too. The
+  effect and the choice of stems are set for all channels or channel by channel. Knob at the center: nothing changes.
+  Right-click a FILTER knob of the on-screen mixer, waveform menu, or Settings → Mixer and stems.
+- **The buttons of your controller, your choice (to be tested)**: Settings → Controller → “Your buttons for
+  ScalpelSense, Phrase, Slicer and Filter”: pick an action (PHRASE, pre-trigger PLAY, loop the section, next section,
+  cue bank…), press the button of your controller that should do it, and it is learned. Works with any recognized
+  controller; a learned button no longer does its former action until you give it back.
+- **More accurate beatgrids on tracks Serato hasn’t analyzed**: To set the beatgrid of a track with no Serato grid,
+  Scalpel DJ now listens to the beats with a model trained to hear them (Beat This!, University of Linz, open) and
+  keeps its own calculation for the tempo and the 1 of the bar. Measured on 154 bouyon, shatta and dancehall tracks,
+  against Serato 5 grids: 137 correct grids instead of 113. The calculation takes a few more seconds the first time
+  such a track is loaded, once. Nothing changes for a track that already has a Serato grid. Settings → Decks to turn
+  it off.
+- **Voice Pack: €39.90 instead of €49.90**: The Voice Pack (live autotune, tempo-synced echo and reverb, feedback
+  killer) is now €39.90, once. The 15-minute daily trial stays. A key already bought remains valid.
+
+</details>
 
 ## 1.61 BETA — 1er décembre 2026
 
