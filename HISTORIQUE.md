@@ -1,13 +1,117 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **57 versions publiées** en 29 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **58 versions publiées** en 30 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.65 BETA — 4 décembre 2026
+
+**Version BETA**, comme la 1.64. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Modes de pads des contrôleurs Pioneer (à tester)** : Huit modes de pads affichaient « pas encore disponible ».
+  AUTO LOOP (DDJ-REV1) joue les tailles de boucle de l’écran ; SLICER (SB3, SR2, 1000SRT) découpe en 8 tranches qui
+  suivent la lecture ; CUE LOOP (SR2, 1000SRT) saute à un hot cue et y boucle ; SAMPLE SCRATCH (FLX6) met le son d’un
+  emplacement du sampler sur la platine. TRACKING SCRATCH, TRANS, FX FADE et PAD SCRATCH (REV1, SB3) sont joués par la
+  table elle-même : Scalpel DJ suit ses mouvements, et envoie à la SB3 le tempo de chaque platine pour ses pads TRANS.
+  PARAMETER ◀ ▶ de la SR2 et de la 1000SRT règle maintenant ces modes.
+- **Exports et enregistrements en MP3** : Un edit d’Intro Lab fait à partir d’un MP3 sort maintenant en MP3 (320
+  kbit/s), comme l’original, avec ses étiquettes, sa pochette et ses repères Serato à la bonne place ; avant, il
+  sortait en M4A. L’enregistrement du mix peut aussi se convertir en MP3 à l’arrêt. L’encodeur est LAME, dans un petit
+  programme à part livré avec l’app.
+- **Page 2 des pads de la DDJ-FLX10 (à tester)** : Les pads 9 à 16 ne faisaient rien. En HOT CUE, ils jouent les cues
+  9 à 16 (la banque B de Scalpel DJ) et s’allument à leurs couleurs ; dans les autres modes, la page 2 prolonge la
+  page 1 (banque suivante du sampler, sauts et boucles plus longs ou plus courts, autres effets, ±5 à ±8 demi-tons).
+- **Voyants des Traktor Kontrol S2 MK2 et S4 MK2 (à tester)** : Ces deux tables USB restaient éteintes : Scalpel DJ
+  lisait leurs boutons sans rien leur renvoyer. PLAY, CUE, SYNC, KEY LOCK, SLIP, IN, OUT, le CUE casque, les touches
+  d’effets, LOAD et SHIFT s’allument maintenant, les pads prennent la couleur des hot cues et les VU-mètres suivent le
+  son, aux octets décrits par le fichier libre de Mixxx.
+- **XDJ-RX3 : PITCH, HELIX, TIME et X-PAD (à tester)** : Deux effets nouveaux, choisis aussi au sélecteur EFFECT
+  SELECT de la table : Pitch (la hauteur sans changer le tempo, jusqu’à une octave plus haut ou plus bas) et Helix (la
+  division choisie rejouée en boucle, un peu plus haut à chaque passage). Le potard TIME règle la durée de l’effet
+  hors des divisions ; le X-PAD règle LEVEL/DEPTH (Slider Mode) ou la division (Beat Mode).
+- **DVS : les disques Serato en absolu (à tester)** : Les vinyles de contrôle Serato (face A, face B) et le Control CD
+  se lisent maintenant aussi en absolu : poser l’aiguille au milieu du disque emmène au milieu du morceau. Une
+  position n’est prise qu’une fois confirmée par les bits qui suivent ; sinon la platine reste en relatif, comme
+  avant.
+- **INSTANT SCRATCH de la DDJ-REV7 (à tester)** : La REV7 joue elle-même ses 4 sons de scratch dans ce mode. Scalpel
+  DJ arrête alors la platine de ce côté et la coupe (une pastille le dit sur la platine), et les commandes de ce côté
+  de la table ne la touchent plus. Un second appui sort du mode : le son revient, et la platine repart si elle jouait.
+- **Potards de démarrage et d’arrêt des CDJ et de la REV7 (à tester)** : TOUCH/BRAKE, RELEASE/START, VINYL SPEED
+  ADJUST des CDJ et XDJ, et STOP TIME de la REV7 ne faisaient rien. Ils règlent maintenant la vitesse à laquelle la
+  platine s’arrête et repart, comme un vinyle : ce sont les réglages « Démarrage » et « Arrêt » de Réglages →
+  Platines. Un lecteur qui n’a qu’un potard règle les deux.
+- **Touches TIME, TAG TRACK, TAGLIST, TRACK FILTER, BROWSE, INFO, MENU des lecteurs (à tester)** : TIME (et TIME MODE)
+  passe le grand temps de la platine du restant à l’écoulé ; TAG TRACK met le morceau dans la crate « Préparation »
+  (ou l’en retire) ; TAGLIST l’ouvre ; TRACK FILTER ne garde que ce qui va avec la platine (tempo et tonalité) ;
+  BROWSE montre la bibliothèque, puis l’agrandit ; INFO ouvre la fiche du morceau ; MENU ouvre les Réglages.
+- **REC START et REC SAVE de la DJM-S11 (à tester)** : Sur l’écran tactile de la S11, REC START lance l’enregistrement
+  du mix et REC SAVE l’arrête et assemble le fichier, sans toucher à l’écran du Mac.
+- **SAVED FLIP et SLICER LOOP depuis la table (à tester)** : Ces modes de pads étaient refusés alors que Scalpel DJ a
+  les Flips et la découpe en tranches. SAVED FLIP ouvre l’onglet Flip (pads 1 à 6 les Flips, 7 enregistrer, 8 boucle)
+  ; SLICER LOOP met les pads en 8 tranches (pad tenu : la tranche se répète). Sur la REV5 : deux appuis sur HOT CUE,
+  deux appuis sur ROLL (ils s’appelaient « USER 1 » et « USER 2 » ; c’est le mode d’emploi de la REV5 qui dit ce
+  qu’ils sont).
+- **SCRATCH BANK sur les touches de la platine (à tester)** : En mode SCRATCH BANK, les touches VOCAL, MELODY, BASS,
+  DRUMS de la platine (REV5, REV7) mettent sur la platine le son 1 à 4 du sampler de cette platine, pour le scratcher
+  ; SHIFT + touche remet le morceau d’avant, là où il était.
+- **Boutons de table qui étaient refusés : QUANTIZE, SILENT CUE, VINYL SPEED ADJUST, DELETE, MEMORY, IN / OUT ADJUST
+  (à tester)** : QUANTIZE et LIBRARY VIEW de l’écran de la DJM-S11 ; SILENT CUE (S11, REV7) coupe la platine en salle
+  et la garde au casque ; VINYL SPEED ADJUST choisit la vitesse de départ et d’arrêt ; DELETE efface le hot cue où est
+  la platine, MEMORY en pose un ; IN ADJUST et OUT ADJUST déplacent le début ou la fin de la boucle au jog.
+- **Modes de pads de la table : PITCH PLAY, PIANO PLAY, BEAT JUMP, BEAT LOOP, KEY SHIFT, KEYBOARD, PAD FX (à tester)**
+  : Ces modes de pads disaient « pas encore disponible » alors que Scalpel DJ sait faire chaque fonction. Ils jouent
+  maintenant, avec les pads du mode d’emploi : PITCH PLAY (SHIFT + HOT CUE sur la REV5) joue le hot cue choisi de −7 à
+  +7 demi-tons ; PIANO PLAY met les 16 pads des deux decks en clavier ; BEAT JUMP saute de 1 à 8 temps en avant ou en
+  arrière ; BEAT LOOP pose une boucle de 1/4 à 32 temps ; KEY SHIFT transpose ; PAD FX lance un effet tant que le pad
+  est tenu.
+- **Crates intelligentes de Serato reprises** : Les crates intelligentes de Serato (celles de Serato 4 et 5 comme les
+  anciennes) arrivent dans Scalpel DJ comme crates intelligentes, avec leurs règles : artiste, titre, genre, BPM,
+  année, date d’ajout, groupe, label, compositeur, remixeur… Une règle sans équivalent est signalée. Une crate
+  retouchée dans Scalpel DJ n’est plus jamais changée ; Serato n’est jamais modifié.
+- **Deuxième table branchée à côté : ses voyants et son jog (à tester)** : Une table branchée en appoint, à côté de la
+  principale, ne recevait rien : aucun voyant ne s’allumait, et son scratch passait par l’écran. Ses voyants suivent
+  maintenant les platines, et son jog est mené par le moteur, comme celui de la table principale.
+- **Tables reprises de Mixxx : leurs voyants s’allument comme il faut (à tester)** : Pour les tables reprises de
+  Mixxx, Scalpel DJ devinait les voyants (« allumé = 127 ») : sur certaines marques, ils restaient éteints ou
+  s’allumaient à l’envers. Il envoie maintenant ce que Mixxx envoie pour chaque voyant (lecture, CUE, SYNC, key lock,
+  SLIP, casque, boucles, hot cues, effets) : 55 tables ont leurs voyants d’après Mixxx.
+- **Téléphone : l’écran ne s’éteint plus pendant que tu t’en sers (à tester)** : La télécommande et le Studio du
+  téléphone laissaient l’écran s’éteindre au bout de quelques secondes, et la liaison avec le Mac partait. L’écran
+  reste maintenant allumé tant que la page est ouverte.
+- **Téléphone, Intro Lab : les variations de mélodie, comme sur le Mac** : Dans l’Intro Lab du téléphone, la ligne
+  Mélodie n’avait ni variation, ni instrument. En « Réglages », touche une case de mélodie : choisis une variation,
+  son instrument, garde ou non la mélodie d’origine dessous, et copie le bloc sur d’autres mesures (ou partout). La
+  case dit l’instrument qui joue.
+- **Plateaux motorisés : le scratch ne dépend plus de l’écran (à tester)** : Sur une table à plateaux motorisés (Rane
+  ONE, DDJ-REV7, Numark NS7III) et sur les tables relevées dont le jog ne parle pas comme Pioneer, le scratch était
+  mené par l’écran de l’app : chaque à-coup de l’affichage (un chargement, le calcul des stems) se sentait sous la
+  main. C’est maintenant le moteur audio qui lit le plateau, comme le jog de la REV5 : il voit la main qui prend le
+  plateau, le suit et rend la lecture quand le plateau revient à la vitesse du moteur. Pas encore essayé sur une vraie
+  table.
+- **Sampler : un sample calé sur le tempo garde sa tonalité** : « Caler sur le tempo » accélérait ou ralentissait le
+  sample comme un disque : jusqu’à 6 demi-tons de décalage, une voix hors du ton du morceau. Le sample garde
+  maintenant sa tonalité (le même étireur que le key lock des platines), plein volume dès le premier instant. Nouveau
+  réglage dans la fenêtre du sample : « Garder la tonalité », allumé d’office ; coupé, le pitch suit la vitesse comme
+  avant.
+- **Téléphone, Mélodie : des variations qui sonnent juste (à tester)** : Les variations de mélodie du téléphone
+  partaient encore de l’ancien calcul (la tonalité du tag et une note par accord), et leur son par défaut ré-accordait
+  des morceaux du stem comme si c’était une seule note : sur un stem d’accords, tout sonnait faux. Elles suivent
+  maintenant l’harmonie mesurée du passage, comme Intro Lab sur le Mac, et se jouent par un instrument ; les phrases
+  façon Nora aussi. Les variations en notes de la liste, qui ne jouaient pas du tout, marchent, et passent dans
+  l’éditeur. Le son du stem reste pour tes propres notes.
+
+<details><summary>In English (December 4, 2026)</summary>
+
+BETA version, like 1.64. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+
+
+</details>
 
 ## 1.64 BETA — 3 décembre 2026
 
