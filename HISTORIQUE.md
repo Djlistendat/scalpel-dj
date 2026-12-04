@@ -109,7 +109,89 @@ dans la version suivante.
 
 BETA version, like 1.64. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
 
-
+- **Pad modes of Pioneer controllers (to be tested)**: Eight pad modes showed “not available yet”. AUTO LOOP
+  (DDJ-REV1) plays the auto loop sizes from the screen; SLICER (SB3, SR2, 1000SRT) cuts 8 slices that follow playback;
+  CUE LOOP (SR2, 1000SRT) jumps to a hot cue and loops there; SAMPLE SCRATCH (FLX6) loads a sampler slot's sound on
+  the deck. TRACKING SCRATCH, TRANS, FX FADE and PAD SCRATCH (REV1, SB3) are played by the controller itself: Scalpel
+  DJ follows its moves, and sends the SB3 each deck's tempo for its TRANS pads. PARAMETER ◀ ▶ on the SR2 and 1000SRT
+  now adjusts these modes.
+- **MP3 exports and recordings**: An Intro Lab edit made from an MP3 now comes out as MP3 (320 kbit/s), like the
+  original, with its tags, artwork and Serato markers in the right place; before, it came out as M4A. The mix
+  recording can also be converted to MP3 when you stop. The encoder is LAME, in a small separate program shipped with
+  the app.
+- **DDJ-FLX10 pad page 2 (to be tested)**: Pads 9 to 16 did nothing. In HOT CUE they play cues 9 to 16 (Scalpel DJ's
+  bank B) and light up in their colours; in the other modes, page 2 extends page 1 (next sampler bank, longer or
+  shorter jumps and loops, other effects, ±5 to ±8 semitones).
+- **Lights on the Traktor Kontrol S2 MK2 and S4 MK2 (to be tested)**: These two USB controllers stayed dark: Scalpel
+  DJ read their buttons without sending anything back. PLAY, CUE, SYNC, KEY LOCK, SLIP, IN, OUT, headphone CUE, the
+  effect buttons, LOAD and SHIFT now light up, the pads take the hot cue colors and the level meters follow the sound,
+  at the bytes described by Mixxx’s free mapping file.
+- **XDJ-RX3: PITCH, HELIX, TIME and X-PAD (to be tested)**: Two new effects, also picked with the controller’s EFFECT
+  SELECT knob: Pitch (the pitch without changing the tempo, up to one octave higher or lower) and Helix (the chosen
+  division looped, a little higher on each pass). The TIME knob sets the effect length outside the divisions; the
+  X-PAD sets LEVEL/DEPTH (Slider Mode) or the division (Beat Mode).
+- **DVS: Serato discs in absolute mode (to be tested)**: Serato control vinyl (side A, side B) and the Control CD can
+  now also be read in absolute mode: dropping the needle in the middle of the record takes you to the middle of the
+  track. A position is only taken once the following bits confirm it; otherwise the deck stays relative, as before.
+- **INSTANT SCRATCH on the DDJ-REV7 (to be tested)**: In this mode the REV7 plays its own 4 scratch sounds. Scalpel DJ
+  then stops that side’s deck and mutes it (a label on the deck says so), and that side’s controls no longer touch it.
+  Press again to leave the mode: the sound comes back, and the deck starts again if it was playing.
+- **Start and stop knobs on CDJs and the REV7 (to be tested)**: TOUCH/BRAKE, RELEASE/START, VINYL SPEED ADJUST on CDJs
+  and XDJs, and STOP TIME on the REV7, did nothing. They now set how fast the deck stops and starts again, like a
+  record: these are the “Start” and “Stop” settings in Settings → Decks. A player with a single knob sets both.
+- **TIME, TAG TRACK, TAGLIST, TRACK FILTER, BROWSE, INFO, MENU keys on players (to be tested)**: TIME (and TIME MODE)
+  switches the deck’s large time between remaining and elapsed; TAG TRACK puts the track in the “Prepare” crate (or
+  takes it out); TAGLIST opens it; TRACK FILTER keeps only what goes with the deck (tempo and key); BROWSE shows the
+  library, then enlarges it; INFO opens the track sheet; MENU opens Settings.
+- **REC START and REC SAVE on the DJM-S11 (to be tested)**: On the S11 touch screen, REC START starts the mix
+  recording and REC SAVE stops it and assembles the file, without touching the Mac’s screen.
+- **SAVED FLIP and SLICER LOOP from the controller (to be tested)**: These pad modes were refused although Scalpel DJ
+  has Flips and slicing. SAVED FLIP opens the Flip tab (pads 1 to 6 the Flips, 7 record, 8 loop); SLICER LOOP turns
+  the pads into 8 slices (held pad: the slice repeats). On the REV5: press HOT CUE twice, press ROLL twice (they were
+  called “USER 1” and “USER 2”; the REV5 manual says what they are).
+- **SCRATCH BANK on the deck buttons (to be tested)**: In SCRATCH BANK mode, the deck’s VOCAL, MELODY, BASS, DRUMS
+  buttons (REV5, REV7) put sampler sound 1 to 4 of that deck on the deck, to scratch it; SHIFT + button brings back
+  the previous track, where it was.
+- **Controller buttons that were refused: QUANTIZE, SILENT CUE, VINYL SPEED ADJUST, DELETE, MEMORY, IN / OUT ADJUST
+  (to be tested)**: QUANTIZE and LIBRARY VIEW on the DJM-S11 screen; SILENT CUE (S11, REV7) mutes the deck in the room
+  and keeps it in the headphones; VINYL SPEED ADJUST picks the start and stop speed; DELETE erases the hot cue the
+  deck sits on, MEMORY sets one; IN ADJUST and OUT ADJUST move the loop start or end with the jog.
+- **Controller pad modes: PITCH PLAY, PIANO PLAY, BEAT JUMP, BEAT LOOP, KEY SHIFT, KEYBOARD, PAD FX (to be tested)**:
+  These pad modes said “not available yet” although Scalpel DJ can do each function. They now play, with the pad
+  layouts of the manual: PITCH PLAY (SHIFT + HOT CUE on the REV5) plays the chosen hot cue from −7 to +7 semitones;
+  PIANO PLAY turns the 16 pads of both decks into a keyboard; BEAT JUMP jumps 1 to 8 beats back or forward; BEAT LOOP
+  sets a 1/4 to 32 beat loop; KEY SHIFT transposes; PAD FX plays an effect while the pad is held.
+- **Serato smart crates taken over**: Serato's smart crates (from Serato 4 and 5 as well as older ones) now come into
+  Scalpel DJ as smart crates, with their rules: artist, title, genre, BPM, year, date added, grouping, label,
+  composer, remixer… A rule with no equivalent is reported. A crate you edit in Scalpel DJ is never changed again;
+  Serato is never modified.
+- **Second controller plugged in alongside: its lights and its jog (to be tested)**: A controller plugged in alongside
+  the main one received nothing: no light came on, and its scratch went through the screen. Its lights now follow the
+  decks, and its jog is driven by the engine, like the main controller's.
+- **Mixxx tables: their lights now come on properly (to be tested)**: For the tables taken from Mixxx, Scalpel DJ
+  guessed the lights (“on = 127”): on some brands they stayed off or lit the wrong way round. It now sends what Mixxx
+  sends for each light (play, CUE, SYNC, key lock, SLIP, headphones, loops, hot cues, effects): 55 tables get their
+  lights from Mixxx.
+- **Phone: the screen no longer turns off while you use it (to be tested)**: The phone remote and Studio let the
+  screen turn off after a few seconds, and the link with the Mac dropped. The screen now stays on while the page is
+  open.
+- **Phone, Intro Lab: melody variations, like on the Mac**: In the phone’s Intro Lab, the Melody row had no variation
+  and no instrument. In “Settings”, touch a melody cell: pick a variation and its instrument, keep the original melody
+  underneath or not, and copy the block to other bars (or everywhere). The cell shows the instrument that plays.
+- **Motorized platters: scratching no longer depends on the screen (to be tested)**: On controllers with motorized
+  platters (Rane ONE, DDJ-REV7, Numark NS7III) and on learned controllers whose jog does not speak like Pioneer,
+  scratching was driven by the app's screen: every display hiccup (a load, stems being computed) could be felt under
+  the hand. The audio engine now reads the platter itself, like the REV5 jog: it sees the hand grab the platter,
+  follows it and gives playback back when the platter returns to the motor's speed. Not yet tried on real hardware.
+- **Sampler: a tempo-synced sample keeps its key**: “Sync to tempo” sped the sample up or slowed it down like a
+  record: up to 6 semitones off, a vocal out of the track's key. The sample now keeps its key (the same stretcher as
+  the decks' key lock), at full level from the very first instant. New setting in the sample window: “Keep the key”,
+  on by default; off, the pitch follows the speed as before.
+- **Phone, Melody: variations that sound in tune (to be tested)**: The phone's melody variations still started from
+  the old calculation (the tag's key and one note per chord), and their default sound retuned pieces of the stem as if
+  they were a single note: on a chord stem, everything sounded off. They now follow the measured harmony of the
+  section, like Intro Lab on the Mac, and are played by an instrument; Nora-style phrases too. The note variations in
+  the list, which did not play at all, now work and go into the editor. The stem's sound stays for your own notes.
 
 </details>
 
