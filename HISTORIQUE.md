@@ -1,13 +1,113 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **56 versions publiées** en 28 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **57 versions publiées** en 29 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.64 BETA — 3 décembre 2026
+
+**Version BETA**, comme la 1.63. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Versions : les propositions sûres se valident par milliers (à tester)** : Le panneau Versions laissait des
+  milliers de sons à vérifier un par un : depuis la 1.07, la comparaison des empreintes ne marchait plus dans l’app
+  publiée, et presque aucune proposition ne pouvait devenir sûre. Elle remarche, et elle écoute mieux : chaque passage
+  du son le plus court est cherché dans l’autre, ce qui retrouve les intros, extended et edits de DJ, et les vieux
+  rips qui ne tournent pas tout à fait à la même vitesse. « Les écouter maintenant » écoute tous les sons proposés
+  d’un coup (en pause quand une platine joue). Un son sans artiste ne relie plus des artistes différents (une seule
+  proposition réunissait 25 « Baby » d’artistes différents), et « Track 1 » ou « Untitled » ne sont plus proposés. «
+  Sortir les sons différents » ne retire d’une proposition que les sons qui ne ressemblent à aucun passage de la
+  référence ; les autres versions restent. Mesuré sur une bibliothèque de 44 000 sons : 4 998 propositions sûres sur 5
+  592, contre 28 avant.
+- **Stems aussi pour un son glissé depuis le Finder** : Un son glissé depuis le Finder directement sur une platine
+  (sans passer par la bibliothèque) avait « pas de stems pour ce morceau » : une ancienne règle n’en calculait jamais
+  pour lui. Il a maintenant ses stems comme les autres, et ils sont gardés sur le disque pour la fois suivante.
+- **ScalpelSense : les refrains trouvés par ce qui revient (à tester)** : Pour trouver le refrain, ScalpelSense
+  regarde maintenant ce qui revient à l’identique d’un passage à l’autre, au huitième de mesure près : l’harmonie et
+  le timbre (là où sont la voix et ses mots), la boucle du beat retirée. Le refrain revient tel quel, le couplet
+  change de paroles, même quand le beat ne change jamais (rap, afro, dancehall). Mesuré sur 45 sons dont les débuts de
+  refrain ont été notés d’après leurs paroles : 65 % des refrains à une mesure près et 82 % à quatre mesures, contre
+  19 % et 30 % avant. Un pré-refrain qui revient avec le refrain y est encore souvent compté : le repère tombe alors
+  quelques mesures trop tôt.
+- **Rane ONE MKII reconnue toute seule (à tester)** : La Rane ONE MKII est maintenant connue de Scalpel DJ, d’après un
+  relevé complet fait sur une vraie table et le mode d’emploi de ses commandes : PLAY, CUE, SYNC, les deux plateaux
+  motorisés (3 600 pas par tour), le pitch, RANGE, PITCH BEND − et +, CENSOR, ACAPELLA et INSTRUMENTAL, les 8 pads et
+  leurs cinq modes (dont STEMS), SHIFT + pads, les 4 petits pads (un stem chacun), les boucles, les 6 boutons d’effets
+  et les deux leviers, la table (TRIM, EQ, FILTER, faders, crossfader, CUE casque), la molette et LOAD. Plus besoin de
+  relevé guidé : branche-la, elle est reconnue à son nom. Elle mixe elle-même : chaque platine sort sur sa voie. SLIP,
+  REVERSE, PARAMETER ◀ ▶, BACK, SHIFT + CUE et SHIFT + SYNC viennent de la carte MIDI publiée de la MKII. Pas encore :
+  les voyants, la commande des moteurs, le bouton MODE, et SHIFT + PITCH BEND et SHIFT + SLIP.
+- **Relevé guidé : un plateau qui tourne ne se fait plus prendre pour un bouton** : Sur une table à plateaux motorisés
+  (Rane One, Twelve…), le plateau qui tourne envoie sa position en continu. Le relevé guidé prenait ce flux pour un
+  appui sur CUE ou SYNC, puis pour le fader de pitch : quand l’étape du plateau arrivait, il était déjà pris, et rien
+  ne répondait. Ce flux est maintenant reconnu et laissé de côté jusqu’à l’étape du plateau.
+- **Relevé guidé : SHIFT unique, CUE casque à état, pitch fin** : Trois autres défauts du relevé guidé, trouvés en
+  rejouant le relevé d’une vraie Rane ONE MKII étape par étape. Une table qui n’a qu’un bouton SHIFT pour les deux
+  platines : il était refusé à droite (« déjà relevé à gauche ») ; il est accepté. Un bouton CUE casque qui envoie son
+  état (allumé, puis éteint au second appui) au lieu d’un appui : il n’était jamais relevé, et un appui sur deux ne
+  faisait rien ; il est relevé à l’appui et Scalpel suit son état. Un fader de pitch sur 14 bits : sa partie fine
+  était écartée ; elle est gardée.
+- **Relevé guidé : enregistrer et envoyer à tout moment, reprendre plus tard** : Plus besoin de faire toutes les
+  étapes d’un coup : à chaque étape, « Enregistrer le fichier » envoie ce qui est déjà relevé, et le relevé est gardé
+  tout seul. Fenêtre fermée ou app quittée, il reprend à la même étape (« Reprendre là où je m’étais arrêté »). «
+  Terminer ici » : la table marche tout de suite avec ce qui est relevé. Une ligne montre aussi ce que la table envoie
+  pendant chaque étape.
+- **Menu de ScalpelFilter : les noms des effets en entier** : Dans le menu du potard FILTER, « Sweep » s’affichait « S
+  », « Pulse » n’avait plus de nom et « Les deux voies » passait à la ligne. Chaque effet a maintenant son nom en
+  entier et sa description à droite.
+
+<details><summary>In English (December 3, 2026)</summary>
+
+BETA version, like 1.63. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **Versions: sure proposals validated by the thousand (to be tested)**: The Versions panel left thousands of tracks
+  to check one by one: since 1.07, fingerprint comparison no longer worked in the published app, and almost no
+  proposal could become sure. It works again, and it listens better: each passage of the shorter track is searched for
+  in the other, which finds DJ intros, extended versions and edits, and old rips that do not play at quite the same
+  speed. “Listen to them now” listens to every proposed track in one go (paused while a deck is playing). A track with
+  no artist no longer links different artists (one proposal gathered 25 “Baby” by different artists), and “Track 1” or
+  “Untitled” are no longer proposed. “Take out the different tracks” only removes from a proposal the tracks that
+  match no passage of the reference; the other versions stay. Measured on a 44,000-track library: 4,998 sure proposals
+  out of 5,592, against 28 before.
+- **Stems for a track dragged from the Finder too**: A track dragged from the Finder straight onto a deck (without
+  going through the library) showed “no stems for this track”: an old rule never computed them for it. It now gets its
+  stems like any other, and they are kept on disk for next time.
+- **ScalpelSense: choruses found by what comes back (to be tested)**: To find the chorus, ScalpelSense now looks at
+  what comes back identically from one passage to another, down to an eighth of a bar: the harmony and the timbre
+  (where the voice and its words are), with the beat loop removed. The chorus comes back as it is, the verse changes
+  its lyrics, even when the beat never changes (rap, afro, dancehall). Measured on 45 tracks whose chorus starts were
+  marked from their lyrics: 65% of choruses within one bar and 82% within four bars, against 19% and 30% before. A
+  pre-chorus that comes back with the chorus is still often counted in it: the marker then lands a few bars early.
+- **Rane ONE MKII recognized by itself (to be tested)**: The Rane ONE MKII is now known to Scalpel DJ, from a full
+  capture made on a real unit and the manual of its controls: PLAY, CUE, SYNC, both motorized platters (3,600 ticks
+  per turn), pitch, RANGE, PITCH BEND − and +, CENSOR, ACAPELLA and INSTRUMENTAL, the 8 pads and their five modes
+  (including STEMS), SHIFT + pads, the 4 small pads (one stem each), loops, the 6 effect buttons and both paddles, the
+  mixer (TRIM, EQ, FILTER, faders, crossfader, headphone CUE), the browse knob and LOAD. No guided capture needed:
+  plug it in, it is recognized by its name. It mixes by itself: each deck goes out on its channel. SLIP, REVERSE,
+  PARAMETER ◀ ▶, BACK, SHIFT + CUE and SHIFT + SYNC come from the published MIDI map of the MKII. Not yet: LEDs, motor
+  control, the MODE button, and SHIFT + PITCH BEND and SHIFT + SLIP.
+- **Guided capture: a spinning platter is no longer taken for a button**: On a controller with motorized platters
+  (Rane One, Twelve…), the spinning platter sends its position continuously. The guided capture took this stream for a
+  press on CUE or SYNC, then for the pitch fader: when the platter step came, it was already taken and nothing
+  responded. This stream is now recognized and set aside until the platter step.
+- **Guided capture: single SHIFT, latching headphone CUE, fine pitch**: Three more guided-capture bugs, found by
+  replaying a real Rane ONE MKII report step by step. A mixer with a single SHIFT button for both decks: it was
+  refused on the right (“already captured on the left”); it is now accepted. A headphone CUE button that sends its
+  state (on, then off at the second press) instead of a press: it was never captured, and every other press did
+  nothing; it is captured on press and Scalpel follows its state. A 14-bit pitch fader: its fine part was discarded;
+  it is kept.
+- **Guided capture: save and send at any time, resume later**: No need to do every step in one go: at each step, “Save
+  the file” sends what is already captured, and the capture is kept on its own. Window closed or app quit, it resumes
+  at the same step (“Resume where I stopped”). “Finish here”: the mixer works right away with what is captured. A line
+  also shows what the mixer sends during each step.
+- **ScalpelFilter menu: full effect names**: In the FILTER knob menu, “Sweep” showed as “S”, “Pulse” had lost its name
+  and “Both channels” wrapped onto two lines. Each effect now shows its full name, with its description on the right.
+
+</details>
 
 ## 1.63 BETA — 2 décembre 2026
 
