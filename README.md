@@ -79,12 +79,12 @@ Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](
 
 ## Historique des versions
 
-**56 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
+**57 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
 
+- **[1.64 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.64)** (3 décembre 2026) : Versions : les propositions sûres se valident par milliers (à tester) · Stems aussi pour un son glissé depuis le Finder · ScalpelSense : les refrains trouvés par ce qui revient (à tester) · Rane ONE MKII reconnue toute seule (à tester) · Relevé guidé : un plateau qui tourne ne se fait plus prendre pour un bouton · Relevé guidé : SHIFT unique, CUE casque à état, pitch fin · Relevé guidé : enregistrer et envoyer à tout moment, reprendre plus tard · Menu de ScalpelFilter : les noms des effets en entier
 - **[1.63 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.63)** (2 décembre 2026) : ScalpelSense : les parties de chaque son (à tester) · ScalpelSense dans la bibliothèque : l’aperçu de chaque son (à tester) · ScalpelSlicer : jouer avec les parties et les tranches (à tester) · ScalpelPhrase : tes gestes partent au début de la phrase (à tester) · ScalpelFilter : des effets sur le potard FILTER, et le filtre par stem (à tester) · Les boutons de ta table, au choix (à tester) · Grilles plus justes sur les sons que Serato n’a pas analysés · Pack Voix : 39,90 € au lieu de 49,90 €
 - **[1.61 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.61)** (1er décembre 2026) : Limiteur du master à trois caractères, mesuré face à Serato · La page ne se fige plus toutes les 20 secondes · Stems relus du disque : le vrai morceau, plus sa copie compressée
 - **[1.60 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.60)** (28 novembre 2026) : Pack Voix : la voix du micro s’achète une fois · Un son chargé sur une platine qui joue part tout de suite · Deux ordinateurs sur la même table
-- **[1.59 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.59)** (23 novembre 2026) : La REV7 n’est plus prise pour une table de scratch
 
 **[Tout l'historique, version par version →](HISTORIQUE.md)**
 
