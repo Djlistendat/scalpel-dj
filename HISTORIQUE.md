@@ -1,13 +1,275 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **58 versions publiées** en 30 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **59 versions publiées** en 31 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.66 BETA — 5 décembre 2026
+
+**Version BETA**, comme la 1.65. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **DDJ-REV7 : plateaux motorisés plus sûrs** : La vitesse du moteur de chaque plateau se mesure maintenant dès START,
+  même platine vide (avant : seulement pendant qu’un son jouait, et en attendant le scratch prenait le réglage de la
+  REV5). L’heure que la table met sur chaque message du plateau est lue, et les messages qui arrivent en retard ne
+  passent plus pour une main sur le disque. Si un plateau n’envoie rien alors que la platine joue, un message le dit
+  (Serato ou rekordbox ouvert, MIDI MODE de la table) et la check-list montre l’état de chaque plateau. Essayé avec
+  une fausse REV7, pas encore sur une vraie.
+- **Panneau Micro : la rangée ne bouge plus** : Micro éteint, le texte à côté de l’interrupteur changeait plusieurs
+  fois par seconde et faisait glisser toute la rangée. Il a maintenant une place fixe.
+- **Les riddims restent ensemble au tri par BPM** : Trié par BPM, les sons d’un même riddim restent groupés, à la
+  place du BPM habituel de ce riddim : deux riddims au même BPM ne se mélangent plus, et un son mal analysé (au
+  double) reste avec les siens. Le riddim est celui tapé dans la fiche du son, sinon il est lu dans l’album, le titre,
+  le nom du fichier ou du dossier, sous toutes ses formes : « Buy Out Riddim », « Riddim Driven-BUY OUT (RETAIL) » et
+  « Buy Out Riddim Version » vont ensemble, comme « War Monger Rhythm CD », « Riddim Rider Vol. 12 - Footstep » ou «
+  Greensleeves Rhythm Album 48 ». La colonne Riddim le montre en gris. Réglages → Bibliothèque pour le couper.
+- **Traktor S3, F1 et S4 MK3 : les voyants s’allument** : Ces trois Traktor reprises de Mixxx restaient éteintes.
+  Leurs touches s’allument maintenant comme dans Mixxx : PLAY, CUE, SYNC et les autres aux couleurs de chaque platine,
+  les pads aux couleurs des hot cues, les VU-mètres de la S3, les pads de la F1 en couleur. Pas encore essayé sur une
+  vraie table.
+- **Seize tables de Mixxx de plus** : Traktor Kontrol X1, Xone K1, K2 et K3, Launchpad, Launchpad MK2, Launchpad Mini
+  et Mini MK3, nanoKONTROL2, MIDI Fighter, Kontrol One, Behringer DDM4000 et BCR2000, Vestax VCI-100 (Hile), Stanton
+  SCS.1d, SCS.3d et SCS.3m : leurs boutons étaient décrits dans les scripts de Mixxx, pas dans la liste des commandes,
+  et rien n’en était repris. Ce que fait chaque bouton au branchement est maintenant lu. Pas encore essayé sur une
+  vraie table.
+- **La barre de la forme d’onde grandit dans toutes les dispositions** : En Horizontal, Extended et Classique, la vue
+  d’ensemble des platines restait à 30, 24 ou 38 px quelle que soit la place. Elle prend maintenant une part de la
+  place quand tu agrandis les platines, comme en Vertical.
+- **Pads en couleur sur toutes les tables** : Une table apprise par le relevé guidé ou reprise de Mixxx n’avait que
+  des pads blancs. Le relevé demande maintenant quel essai allume le pad 1 en rouge, et Réglages → Contrôleur →
+  Couleurs des pads choisit le codage de n’importe quelle table (roue des Pioneer, 6 bits de la Rane, palette de 128
+  couleurs), avec « Essayer ». La calibration allume enfin le pad 1 sur ces tables, et se garde par table.
+- **Rane ONE MKII : boucles, KEY et petits pads** : LOOP IN, LOOP OUT, RELOOP, KEY et MUTE UNTIL CUE de la Rane ONE
+  MKII ne faisaient rien. Ils marchent, avec leurs voyants. Le bouton de mode des petits pads, tenu, choisit HOT CUE,
+  SCRATCH BANK, SAMPLER ou STEMS (avant : toujours les stems). Pas encore essayé sur une vraie Rane.
+- **Rane ONE MKII : les voyants s’allument** : La Rane ONE MKII restait éteinte : Scalpel DJ ne lui envoyait rien. Ses
+  pads prennent maintenant la couleur des hot cues, des modes et des stems, et CUE, SYNC, SLIP, CENSOR, les boucles,
+  les boutons de mode, les petits pads des stems et FX s’allument, d’après la carte MIDI publiée de la MKII. PLAY n’y
+  a pas de voyant décrit. Pas encore essayé sur une vraie Rane.
+- **Téléphone : effets, KEY et SLIP** : La télécommande n’avait ni les effets ni le key lock. Chaque platine a
+  maintenant KEY, SLIP et son unité d’effets : FX (le levier), la durée, et ses trois effets (toucher pour les
+  allumer, glisser de côté pour leur LEVEL).
+- **DJM-S9 : SHIFT + LOAD double le son** : La S9 envoie le même message à gauche et à droite, et Scalpel DJ refusait.
+  Le morceau qui joue (ou celui à l’antenne, ou le seul chargé) est maintenant doublé sur l’autre platine.
+- **Couleur des parties plus discrète** : Derrière la forme d’onde, la couleur de chaque partie (couplet, refrain…) se
+  voyait trop : elle est deux fois plus légère, et son opacité se règle dans Réglages → Platines (8 à 30 %).
+- **La forme d’onde sous le titre grandit avec la platine** : En Vertical, la vue d’ensemble de chaque platine restait
+  à 38 px quelle que soit la place : la forme d’onde y faisait 23 px sous la bande des parties. Elle prend maintenant
+  une part de la place quand tu agrandis les platines (jusqu’à 84 px), et la bande des parties grandit un peu avec.
+  Les noms des parties se raccourcissent quand ils ne tiennent pas (« COUPLET 2 », « C2 ») au lieu d’être coupés au
+  milieu. La marge du côté extérieur des platines est resserrée : la place revient au disque.
+- **Traktor Kontrol S4 MK3** : La table phare de Native Instruments n’était pas reconnue : son mapping de Mixxx est
+  écrit autrement que les autres. Elle est lue maintenant : ses deux platines (PLAY, CUE, SYNC, pads, tempo, plateaux
+  à 2 880 pas par tour), sa table et son crossfader. Pas encore essayée sur une vraie S4 MK3.
+- **NS7III : decks 3 et 4** : Passée sur DECK 3 ou DECK 4, une moitié de la NS7III ne faisait plus rien, plateau
+  compris. Chaque moitié pilote maintenant toujours la platine de son côté, voyants et moteur du plateau compris.
+- **Pages USER de la REV5** : Les pages USER 1 et USER 2 (deux appuis sur un bouton de mode) répondaient « pas encore
+  disponible ». Chaque pad propose maintenant de lui donner une action, sur place : hot cue, roll, sample, stem,
+  boucle, saut, effet, SYNC, tonalité, PANIQUE… Ces gestes s’affectent aussi à n’importe quel bouton dans Réglages →
+  Contrôleur.
+- **Relevé guidé des tables USB** : Une table qui ne parle qu’en USB et que Scalpel DJ ne connaît pas (Hercules,
+  Native Instruments…) restait muette : le relevé guidé ne lisait que le MIDI. Il l’apprend maintenant dans ses
+  rapports USB, de la même façon : tu touches chaque commande une fois (boutons, potards, jogs, molette), puis elle
+  joue comme une autre table. Pas encore essayé sur une vraie table de ce genre.
+- **Stems, Intro Lab et Mélodie : tous les formats** : Les sons en HE-AAC ou en Opus (souvent tirés de plateformes) se
+  jouaient sur les platines, mais la séparation des stems, Intro Lab et Mélodie les refusaient (« format que la
+  séparation ne sait pas lire »). Ils passent maintenant par le décodeur de secours, comme les platines.
+- **Import de Traktor, VirtualDJ, rekordbox : tous les sons** : L’import des playlists d’un autre logiciel rouvrait
+  tout un dossier déjà ouvert au lieu du son qui y manquait, et s’arrêtait à 2 000 sons posés en vrac (à même
+  Téléchargements ou à la racine d’un disque), sans le dire. Même règle que la bibliothèque Musique maintenant : rien
+  n’est laissé de côté.
+- **Traktor en USB : cinq tables de plus** : Scalpel DJ ne lisait que deux tables Native Instruments en USB (S2 MK2,
+  S4 MK2), alors que Mixxx en décrit sept. S’ajoutent la S2 MK3, la S3, la MX2 (leurs deux platines, jog, pads,
+  table), la Z1 (table de mixage) et la F1 (pads, faders et potards, comme dans Mixxx au démarrage). Faits repris du
+  mapping libre de Mixxx, pas encore essayés sur les vraies tables.
+- **Téléphone : les grandes crates en entier** : La télécommande s’arrêtait aux 400 premiers sons d’une crate, d’une
+  recherche ou de la préparation du soir. La suite arrive maintenant quand tu descends, jusqu’au dernier son.
+- **Bibliothèque Musique : tous ses dossiers** : « Ouvrir leurs dossiers » n’ouvrait que 30 dossiers, un par album :
+  une bibliothèque Musique rangée par artiste et album n’arrivait qu’en partie. Tout ce qui manque s’ouvre maintenant,
+  avec la règle de la bibliothèque Serato (un dossier entier, ou un son à la fois pour ceux posés à même
+  Téléchargements), et ce qui n’est plus sur le disque est dit.
+- **Gain automatique : le même volume à la sortie** : Le gain réglait chaque son au bon volume, mais avant le limiteur
+  du master : un son calme et dynamique, monté par le gain, y perdait jusqu’à 1,4 dB, un son déjà compressé presque
+  rien. Scalpel DJ mesure maintenant, pour chaque son, ce que le limiteur lui retire, et le lui rend, sans jamais
+  l’écraser. Le volume est aussi mesuré dès le chargement : un son lancé tout de suite ne garde plus une ancienne
+  mesure. Le volume visé passe à −10 LUFS (−8,5 avant, le niveau de Serato) : mesuré sur 30 sons, ils sortent alors
+  tous à quelques centièmes de dB l’un de l’autre, au lieu de 1,4 dB d’écart ; monte d’autant le volume de ta table.
+  Il se règle dans Réglages → Sortie audio → Volume visé.
+- **Téléchargements : les archives .zip** : Les packs des record pools et les WeTransfer arrivent en .zip, et la boîte
+  « Téléchargements » ne les voyait pas. Une archive qui contient des sons est maintenant décompressée une fois, à
+  côté d’elle, dans un dossier à son nom (seulement ses sons, l’archive reste). La boîte regarde aussi trois niveaux
+  de sous-dossiers au lieu d’un.
+- **Decks 3 et 4 de la table** : Sur une table à quatre decks (REV5, DJM-S9, S11), passer sur le deck 3 ou 4 laissait
+  ce côté muet, avec le message « prochaine version ». Ce côté pilote maintenant la platine 1 ou 2, et ses voyants la
+  suivent.
+- **Sampler : des morceaux entiers** : Le sampler refusait tout son de plus de 60 s, même un morceau de ta
+  bibliothèque, qu’il ne copie pas. Il prend maintenant des morceaux jusqu’à 20 min (45 min de son en tout dans le
+  sampler), et un départ (« Play From ») au-delà de la première minute. Un long fichier glissé depuis le Finder est lu
+  là où il est, comme dans Serato ; un son court reste copié dans Scalpel DJ. Les samples repris de Serato prennent le
+  morceau de ta bibliothèque quand il y est.
+- **« Retrouver » cherche sur les disques** : « Chercher partout » ne cherchait qu’une copie du même nom parmi les
+  sons déjà lus. Il cherche maintenant un fichier renommé (même taille, mêmes titre et artiste), puis sur tous les
+  disques branchés (Spotlight, puis tes dossiers), et ajoute à la bibliothèque le fichier retrouvé. « Choisir
+  l’emplacement… » prend aussi un fichier qui n’est pas encore dans ta bibliothèque.
+- **Stems gardés sur le disque : réglables** : Scalpel DJ gardait au plus 3 Go de stems, sans réglage, et sans
+  regarder la place libre. Réglages → Table et stems : choisis la place (de 1 à 40 Go), vois ce qui est gardé et la
+  place libre, vide-les d’un clic. Le disque garde toujours 5 Go libres : sur un disque presque plein, les plus
+  anciens partent d’abord, et rien n’est écrit s’il n’y a pas la place.
+- **Pré-écoute avec une table qui mixe elle-même** : Avec une DJM-S9, S11, S7, une DDJ-REV7, une Rane ONE MKII ou une
+  XDJ-RX3, la pré-écoute de la bibliothèque et « Écouter » d’Intro Lab étaient refusés. Ils passent maintenant par la
+  voie d’une platine qui ne joue pas, dont la table dit le fader fermé : appuie sur CUE de cette voie pour l’entendre
+  au casque. Si tu ouvres ce fader ou lances cette platine, la pré-écoute passe sur une autre voie libre, sinon elle
+  s’arrête aussitôt : jamais dans la salle. La barre de pré-écoute dit sur quelle voie elle sort.
+- **Téléphone : tous les modes de pads** : La télécommande n’avait que HOT CUE et STEMS. Elle a maintenant ROLL (tenu,
+  la boucle roule ; ◀ ▶ pour la plage), BOUCLES (les boucles enregistrées), SAMPLER (la banque de la platine, ◀ ▶ pour
+  en changer) et FLIP, comme les onglets de l’écran du Mac. La touche BOUCLE n’était que de 8 temps : un appui long
+  choisit la taille (1/4 à 32 temps), gardée par le téléphone.
+- **Enregistrer avec une table qui mixe elle-même** : Avec une DJM-S9, S11, S7, une DDJ-REV7, une Rane ONE MKII ou une
+  XDJ-RX3, REC refusait : « le mix se fait sur la table ». Ces tables renvoient leur mix au Mac par l’USB : Scalpel DJ
+  l’enregistre maintenant, avec la capture des 30 dernières secondes et la tracklist. L’entrée est connue pour la
+  DJM-S11 (USB 5-6, réglée sur REC dans son utilitaire) ; sinon Scalpel DJ la trouve tout seul quelques secondes après
+  le début de la musique (celle dont le niveau suit ce que joue la table, faders compris), ou tu la choisis dans
+  Réglages → Enregistrement.
+- **Historique de Serato relu à chaque lancement** : L’historique de Serato n’était repris qu’au tout premier
+  lancement : un set joué ensuite sur Serato n’arrivait jamais au Journal (« déjà joué ce soir », suggestions,
+  dernière soirée au même lieu). Il est relu à chaque lancement, puis quand Serato change sa base, seulement les
+  nouveaux passages, hors de l’écran (la base peut faire 150 Mo), jamais pendant qu’une platine joue. Une soirée qui a
+  continué reste une seule soirée.
+- **rekordbox, Traktor, VirtualDJ : repères, grilles et historiques** : Les memory cues de rekordbox, les repères de
+  Traktor qui ne sont pas sur un pad et les hot cues 9 à 16 étaient perdus : ils arrivent sur les pads 9 à 16 (banque
+  B). Traktor : tous les marqueurs de grille (avant : le premier seul, un son à tempo qui change dérivait). VirtualDJ
+  : sa base est lue (hot cues, boucles enregistrées, grille, sur le Mac et sur les disques). Les historiques de
+  Traktor et de VirtualDJ vont au Journal comme celui de Serato, relus à chaque lancement.
+
+<details><summary>In English (December 5, 2026)</summary>
+
+BETA version, like 1.65. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **DDJ-REV7: more reliable motorised platters**: Each platter's motor speed is now measured as soon as you press
+  START, even on an empty deck (before: only while a track played, and until then scratching used the REV5's setting).
+  The time the controller puts on each platter message is read, and late messages no longer look like a hand on the
+  record. If a platter sends nothing while its deck plays, a message says so (Serato or rekordbox open, the
+  controller's MIDI MODE) and the checklist shows each platter's state. Tried with a simulated REV7, not yet on a real
+  one.
+- **Mic panel: the row no longer jumps**: With the mic off, the text next to the switch changed several times a second
+  and shifted the whole row. It now has a fixed width.
+- **Riddims stay together when sorting by BPM**: Sorted by BPM, tracks from the same riddim stay grouped, at that
+  riddim’s usual BPM: two riddims at the same BPM no longer mix, and a misread track (at double tempo) stays with its
+  own. The riddim is the one typed in the track sheet, otherwise it is read from the album, title, file or folder
+  name, in all its forms: “Buy Out Riddim”, “Riddim Driven-BUY OUT (RETAIL)” and “Buy Out Riddim Version” go together,
+  like “War Monger Rhythm CD”, “Riddim Rider Vol. 12 - Footstep” or “Greensleeves Rhythm Album 48”. The Riddim column
+  shows it in grey. Settings → Library to turn it off.
+- **Traktor S3, F1 and S4 MK3: the lights come on**: These three Traktor controllers taken from Mixxx stayed dark.
+  Their buttons now light up as in Mixxx: PLAY, CUE, SYNC and the others in each deck’s colour, the pads in the hot
+  cue colours, the S3 VU meters, the F1 pads in colour. Not yet tried on a real controller.
+- **Sixteen more controllers from Mixxx**: Traktor Kontrol X1, Xone K1, K2 and K3, Launchpad, Launchpad MK2, Launchpad
+  Mini and Mini MK3, nanoKONTROL2, MIDI Fighter, Kontrol One, Behringer DDM4000 and BCR2000, Vestax VCI-100 (Hile),
+  Stanton SCS.1d, SCS.3d and SCS.3m: their buttons were described in Mixxx’s scripts, not in its list of commands, and
+  nothing was taken from them. What each button does when plugged in is now read. Not yet tried on a real controller.
+- **The waveform bar grows in every layout**: In Horizontal, Extended and Classic, the decks’ overview stayed at 30,
+  24 or 38 px whatever the room. It now takes a share of the room when you make the decks bigger, as in Vertical.
+- **Coloured pads on every controller**: A controller learnt by the guided survey or taken from Mixxx only had white
+  pads. The survey now asks which try lights pad 1 in red, and Settings → Controller → Pad colours picks the coding of
+  any controller (Pioneer wheel, Rane 6 bits, 128-colour palette), with “Try”. Calibration finally lights pad 1 on
+  these controllers, and is kept per controller.
+- **Rane ONE MKII: loops, KEY and small pads**: LOOP IN, LOOP OUT, RELOOP, KEY and MUTE UNTIL CUE on the Rane ONE MKII
+  did nothing. They work, with their lights. The small pads mode button, held, picks HOT CUE, SCRATCH BANK, SAMPLER or
+  STEMS (before: always stems). Not yet tried on a real Rane.
+- **Rane ONE MKII: the lights come on**: The Rane ONE MKII stayed dark: Scalpel DJ sent it nothing. Its pads now take
+  the colour of hot cues, modes and stems, and CUE, SYNC, SLIP, CENSOR, the loops, the mode buttons, the small stem
+  pads and FX light up, from the published MIDI map of the MKII. PLAY has no light described there. Not yet tried on a
+  real Rane.
+- **Phone: effects, KEY and SLIP**: The remote had neither effects nor key lock. Each deck now has KEY, SLIP and its
+  effect unit: FX (the lever), the length, and its three effects (tap to switch them on, slide sideways for their
+  LEVEL).
+- **DJM-S9: SHIFT + LOAD doubles the track**: The S9 sends the same message on the left and the right, and Scalpel DJ
+  refused. The track that is playing (or on air, or the only one loaded) is now doubled on the other deck.
+- **Subtler part colours**: Behind the waveform, each part’s colour (verse, chorus…) showed too much: it is now twice
+  as light, and its opacity is set in Settings → Decks (8 to 30%).
+- **The waveform under the title grows with the deck**: In Vertical, each deck’s overview stayed at 38 px whatever the
+  room: the waveform was 23 px under the parts strip. It now takes a share of the room when you make the decks bigger
+  (up to 84 px), and the parts strip grows a little with it. Part names get shorter when they don’t fit (“VERSE 2”,
+  “V2”) instead of being cut in the middle. The margin on the outer side of the decks is tighter: the room goes to the
+  platter.
+- **Traktor Kontrol S4 MK3**: Native Instruments’ flagship controller was not recognized: its Mixxx mapping is written
+  differently from the others. It is now read: both decks (PLAY, CUE, SYNC, pads, tempo, platters at 2,880 steps per
+  turn), its mixer and crossfader. Not yet tried on a real S4 MK3.
+- **NS7III: decks 3 and 4**: Switched to DECK 3 or DECK 4, one half of the NS7III did nothing at all, platter
+  included. Each half now always drives its own side’s deck, LEDs and platter motor included.
+- **REV5 USER pages**: The USER 1 and USER 2 pages (double press on a mode button) answered “not available yet”. Each
+  pad now offers to give it an action, right there: hot cue, roll, sample, stem, loop, jump, effect, SYNC, key, PANIC…
+  These actions can also be put on any button in Settings → Controller.
+- **Guided mapping of USB controllers**: A controller that only speaks USB and that Scalpel DJ does not know
+  (Hercules, Native Instruments…) stayed silent: the guided mapping only read MIDI. It now learns it from its USB
+  reports the same way: you touch each control once (buttons, knobs, jogs, browse knob), then it plays like any other
+  controller. Not yet tried on a real controller of this kind.
+- **Stems, Intro Lab and Melody: every format**: Tracks in HE-AAC or Opus (often ripped from platforms) played on the
+  decks, but stem separation, Intro Lab and Melody refused them (“format the separation cannot read”). They now go
+  through the fallback decoder, like the decks.
+- **Traktor, VirtualDJ, rekordbox import: every track**: Importing another app’s playlists reopened a whole folder
+  that was already open instead of the missing track, and stopped at 2,000 loose tracks (directly in Downloads or at
+  the root of a drive), without saying so. Same rule as the Music library now: nothing is left out.
+- **Traktor over USB: five more controllers**: Scalpel DJ only read two Native Instruments controllers over USB (S2
+  MK2, S4 MK2), while Mixxx describes seven. Added: the S2 MK3, S3 and MX2 (both decks, jog, pads, mixer), the Z1
+  (mixer) and the F1 (pads, faders and knobs, as in Mixxx at start-up). Facts taken from Mixxx’s open mapping, not yet
+  tried on the real controllers.
+- **Phone: large crates in full**: The remote stopped at the first 400 tracks of a crate, a search or tonight’s prep.
+  The rest now arrives as you scroll, down to the last track.
+- **Music library: all its folders**: “Open their folders” only opened 30 folders, one per album: a Music library
+  sorted by artist and album only came in partly. Everything missing now opens, with the Serato library rule (a whole
+  folder, or one track at a time for those lying directly in Downloads), and what is no longer on disk is reported.
+- **Auto gain: the same loudness at the output**: The gain set each track to the right loudness, but before the master
+  limiter: a quiet, dynamic track raised by the gain lost up to 1.4 dB there, an already compressed one almost
+  nothing. Scalpel DJ now measures, for each track, what the limiter takes and gives it back, without ever crushing
+  it. Loudness is also measured as soon as the track loads: a track started right away no longer keeps an old
+  measurement. The target loudness moves to −10 LUFS (−8.5 before, Serato’s level): measured on 30 tracks, they then
+  all come out within a few hundredths of a dB of each other, instead of 1.4 dB apart; turn your mixer up by as much.
+  It’s set in Settings → Audio output → Target loudness.
+- **Downloads: .zip archives**: Record pool packs and WeTransfers arrive as .zip files, and the Downloads box didn’t
+  see them. An archive that contains sounds is now unzipped once, next to it, into a folder with its name (only its
+  sounds; the archive stays). The box also looks three levels of subfolders deep instead of one.
+- **Decks 3 and 4 of the controller**: On a four-deck controller (REV5, DJM-S9, S11), switching to deck 3 or 4 left
+  that side silent, with the message “next version”. That side now controls deck 1 or 2, and its lights follow.
+- **Sampler: whole tracks**: The sampler refused any sound over 60 s, even a track from your library, which it doesn’t
+  copy. It now takes tracks up to 20 min (45 min of sound in the whole sampler), and a start point (“Play From”)
+  beyond the first minute. A long file dropped from the Finder is read where it is, as in Serato; a short sound is
+  still copied into Scalpel DJ. Samples taken over from Serato use the track in your library when it’s there.
+- **“Relocate” searches your drives**: “Search All” only looked for a copy with the same name among sounds already
+  read. It now looks for a renamed file (same size, same title and artist), then on every connected drive (Spotlight,
+  then your folders), and adds the file it finds to the library. “Choose Location…” also takes a file that isn’t in
+  your library yet.
+- **Stems kept on disk: adjustable**: Scalpel DJ kept 3 GB of stems at most, with no setting and without looking at
+  free space. Settings → Mixer & Stems: choose the space (1 to 40 GB), see what is kept and the free space, empty it
+  in one click. The drive always keeps 5 GB free: on a nearly full drive the oldest go first, and nothing is written
+  if there isn’t room.
+- **Preview with a mixer that does the mixing itself**: With a DJM-S9, S11, S7, a DDJ-REV7, a Rane ONE MKII or an
+  XDJ-RX3, library preview and Intro Lab’s “Listen” were refused. They now go through the channel of a deck that isn’t
+  playing and whose fader the mixer reports as closed: press CUE on that channel to hear it in your headphones. If you
+  open that fader or start that deck, the preview moves to another free channel, otherwise it stops at once: never
+  into the room. The preview bar says which channel it’s on.
+- **Phone: every pad mode**: The remote only had HOT CUE and STEMS. It now has ROLL (held, the loop rolls; ◀ ▶ for the
+  range), LOOPS (saved loops), SAMPLER (the deck’s bank, ◀ ▶ to change it) and FLIP, like the tabs on the Mac’s
+  screen. The LOOP button was 8 beats only: a long press picks the size (1/4 to 32 beats), kept by the phone.
+- **Recording with a mixer that does the mixing itself**: With a DJM-S9, S11, S7, a DDJ-REV7, a Rane ONE MKII or an
+  XDJ-RX3, REC refused: “the mix happens on the mixer”. These mixers send their mix back to the Mac over USB: Scalpel
+  DJ now records it, with the last-30-seconds capture and the tracklist. The input is known for the DJM-S11 (USB 5-6,
+  set to REC in its utility); otherwise Scalpel DJ finds it by itself a few seconds after the music starts (the one
+  whose level follows what the mixer plays, faders included), or you pick it in Settings → Recording.
+- **Serato history re-read at every launch**: Serato’s history was only taken at the very first launch: a set played
+  on Serato afterwards never reached the Journal (“already played tonight”, suggestions, last night at the same
+  venue). It is now re-read at every launch, then whenever Serato changes its database, only the new plays, off screen
+  (the database can weigh 150 MB), never while a deck is playing. A night that went on stays a single night.
+- **rekordbox, Traktor, VirtualDJ: cues, beatgrids and histories**: rekordbox memory cues, Traktor cues that aren’t on
+  a pad and hot cues 9 to 16 were lost: they now land on pads 9 to 16 (bank B). Traktor: every beatgrid marker
+  (before: only the first one, so a track whose tempo changes drifted). VirtualDJ: its database is read (hot cues,
+  saved loops, beatgrid, on the Mac and on drives). Traktor and VirtualDJ histories go to the Journal like Serato’s,
+  re-read at every launch.
+
+</details>
 
 ## 1.65 BETA — 4 décembre 2026
 
