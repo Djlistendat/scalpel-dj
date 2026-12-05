@@ -1,13 +1,139 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **59 versions publiées** en 31 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **60 versions publiées** en 31 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.67 BETA — 5 décembre 2026
+
+**Version BETA**, comme la 1.66. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **DDJ-REV7 : SILENT CUE et TEMPO RANGE comme sur la table** : Un hot cue lancé annule SILENT CUE, comme le dit le
+  mode d’emploi (avant, la platine repartait du cue mais restait muette) ; TEMPO RANGE passe par ±8, ±16 et ±50 comme
+  la table (avant, Scalpel DJ passait aussi par ±100 et ne tournait plus à la même vitesse que le plateau).
+- **Ta table donne la position de ses faders au branchement ; 1/2X et 2X pendant un roll** : Au branchement, Scalpel
+  DJ demande à la REV5 et à la REV7 la position de tous leurs faders et potards, comme Serato (avant, il fallait les
+  bouger une fois : faders de la REV5 fermés au démarrage ; avec la REV7, un son écouté au casque fader baissé
+  comptait comme joué). Pendant un loop roll tenu, 1/2X et 2X changent le nombre de temps du roll, comme le dit le
+  mode d’emploi (avant : ils changeaient en douce la taille de la prochaine boucle auto). La demande des positions n’a pas encore été
+  essayée sur une vraie table : au branchement, un message dit si elles sont arrivées.
+- **DDJ-REV7 : SHIFT + PITCH BEND, SHIFT + LOAD et AUTO LOOP comme dans le mode d’emploi** : SHIFT + PITCH BEND
+  agrandit ou réduit la forme d’onde (avant : le son était poussé ou freiné) ; SHIFT + LOAD met le morceau choisi dans
+  « Préparation » (avant : le son de l’autre platine remplaçait le tien) ; AUTO LOOP marche aussi quand l’option «
+  LOOP » est cochée dans l’utilitaire de la REV7 (avant : rien).
+- **DDJ-REV7 : réglage précis des boucles au plateau** : Pendant une boucle, SHIFT + 1/2X (ou 2X) règle le début (ou
+  la fin) de la boucle en tournant le plateau, comme le dit le mode d’emploi (p. 48) ; 1/2X ou 2X de nouveau, ou 10 s
+  sans geste, et la boucle continue. Avant, ce geste posait un nouveau début et cassait la boucle. Moteur en marche,
+  seule la main compte.
+- **STOP TIME et TOUCH/BRAKE règlent leur platine seule** : Le potard STOP TIME de la REV7 (un par platine) et ceux
+  des lecteurs ne règlent plus « Arrêt » pour tout : seulement la platine qu’ils pilotent, tant que la table est
+  branchée ; gardé d’un lancement à l’autre. Réglages → Platines le montre.
+- **Table qui mixe elle-même : le sampler et la voix ne sont plus coincés sur la voie 1** : Avec une table de mixage
+  (REV7, DJM…), le sampler et la voix de l’autotune sortaient toujours avec la platine 1 : fader 1 baissé, plus rien.
+  Ils vont maintenant dans l’entrée SAMPLER de la REV7 (son potard SAMPLER VOLUME les règle), sinon avec la voie qu’on
+  entend, sans jamais couper un son en route.
+- **DDJ-REV7 : ses propres effets ne s’ajoutent plus à ceux de Scalpel DJ** : La REV7 a ses effets à elle (Beat FX) en
+  plus de ceux du logiciel : SHIFT + ECHO choisit les siens, SHIFT + SPIN ceux de Scalpel DJ (mode d’emploi p. 86).
+  Avant, en mode Beat FX, ses touches allumaient aussi l’effet de Scalpel DJ (deux effets à la fois), et SHIFT + ECHO,
+  SPIN, BRAKE ou DUCK DOWN changeaient l’effet choisi dans Scalpel DJ. Maintenant, en Beat FX, les touches, le levier
+  et BEAT ◀ ▶ sont à la table, et les effets de Scalpel DJ s’éteignent ; SHIFT + BRAKE et DUCK DOWN chargent les
+  banques d’effets de la table, rien d’autre. Essayé avec une fausse REV7.
+- **Voie sur PHONO/LINE : la platine coupée n’est plus pilotée** : Une voie passée sur PHONO/LINE (ou sur l’autre
+  ordinateur) coupait le son de sa platine, mais START, le plateau et les pads de ce côté la pilotaient encore : elle
+  partait sans bruit, ses hot cues se posaient, et revenue sur USB elle n’était plus là où tu l’avais laissée. Ce côté
+  de la table ne la touche plus (sur la REV7, les pads y font alors les effets de la table, d’après le mode d’emploi).
+  Essayé avec une fausse REV7.
+- **DDJ-REV7 : le micro et le mix par ses sorties USB** : Avec la REV7, l’autotune prenait le micro du MacBook sans
+  rien dire. L’entrée propose maintenant ses prises USB (1/2, 3/4, 5/6), à régler sur MIC dans son utilitaire (onglet
+  DDJ OUTPUT) ; en automatique, Scalpel DJ prend celle où le micro arrive seul quand tu parles, et jamais une prise
+  qui porte la musique (le mix repasserait par la voix). Pour REC, le mix se cherche seulement sur ces trois paires :
+  USB 7/8 et 9/10 portent toujours le son envoyé aux effets. Pas encore essayé avec une vraie REV7 (il faut sa carte
+  son).
+- **DDJ-REV7 : la main compte dès que le plateau a démarré** : Après START, le moteur de la REV7 met 0,7 s à prendre
+  sa vitesse. Une main posée sur le plateau ne comptait qu’au bout de 2 à 3 s, le temps de remesurer le moteur :
+  mesuré avec une fausse REV7 qui démarre comme la vraie, une main posée 1,3 s après START ne faisait rien. Le plateau
+  est maintenant suivi dès qu’il a retrouvé la vitesse connue, moins d’une seconde après START. Essayé avec une fausse
+  REV7, pas encore sur une vraie.
+- **DDJ-REV7 : l’arrêt suit le plateau, sans à-coup** : Avec START/STOP de la table, le plateau ralentit selon STOP
+  TIME et le son le suit maintenant dès le premier instant, comme le dit le mode d’emploi ; avant, le son freinait
+  d’abord, puis remontait quand le plateau reprenait la main. Une pause donnée à l’écran ou au clavier, moteur encore
+  en route, n’est plus prise pour une main.
+- **DDJ-REV7 : le curseur TEMPO et la vitesse du plateau** : D’après le mode d’emploi, la vitesse du plateau se règle
+  de ±8, ±16 ou ±50 %. Scalpel DJ apprend au premier changement de TEMPO si le moteur le suit (il lui faut 1,5 s, une
+  seule fois), puis le suit aussitôt : une main et un lâcher sont vus tout de suite après un changement de tempo, et
+  la vitesse gardée pour la soirée suivante garde son tempo. SHIFT + 33 ou 45 (l’affichage de l’écran du plateau) ne
+  change plus la vitesse connue.
+- **DDJ-REV7 : quand un plateau ne tourne pas** : Le message parlait de MIDI MODE, une supposition. Il dit maintenant
+  ce que dit le mode d’emploi : sélecteur d’entrée de la voie sur USB A ou B, puis START/STOP ; et, si le sélecteur
+  est sur PHONO/LINE, il le dit.
+
+<details><summary>In English (December 5, 2026)</summary>
+
+BETA version, like 1.66. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **DDJ-REV7: SILENT CUE and TEMPO RANGE as on the controller**: A hot cue cancels SILENT CUE, as the manual says
+  (before, the deck restarted from the cue but stayed muted); TEMPO RANGE goes through ±8, ±16 and ±50 like the
+  controller (before, Scalpel DJ also went to ±100 and no longer matched the platter speed).
+- **Your controller reports its fader positions when plugged in; 1/2X and 2X during a roll**: When plugged in, Scalpel
+  DJ asks the REV5 and REV7 for the position of all their faders and knobs, like Serato (before, you had to move them
+  once: REV5 channel faders closed at start; with the REV7, a track cued in the headphones with its fader down counted
+  as played). While a loop roll is held, 1/2X and 2X change the roll length, as the manual says (before: they silently
+  changed the size of the next auto loop). Asking for the positions has not been tried on a real
+  controller yet: when plugging in, a message says whether they arrived.
+- **DDJ-REV7: SHIFT + PITCH BEND, SHIFT + LOAD and AUTO LOOP as in the manual**: SHIFT + PITCH BEND zooms the waveform
+  in or out (before: it pushed or slowed the track); SHIFT + LOAD puts the selected track in “Prepare” (before: the
+  other deck’s track replaced yours); AUTO LOOP also works when the “LOOP” option is ticked in the REV7 utility
+  (before: nothing).
+- **DDJ-REV7: fine loop adjustment on the platter**: During a loop, SHIFT + 1/2X (or 2X) adjusts the loop in (or out)
+  point by turning the platter, as the manual says (p. 48); 1/2X or 2X again, or 10 s without a gesture, and the loop
+  carries on. Before, this gesture set a new in point and broke the loop. With the motor running, only your hand
+  counts.
+- **STOP TIME and TOUCH/BRAKE set their own deck only**: The REV7’s STOP TIME knob (one per deck) and the players’
+  knobs no longer change “Stop” for everything: only the deck they drive, while the controller is connected; kept
+  between launches. Settings → Decks shows it.
+- **Mixer that mixes itself: the sampler and the voice are no longer stuck on channel 1**: With a mixer (REV7, DJM…),
+  the sampler and the autotune voice always went out with deck 1: fader 1 down, nothing. They now go to the REV7’s
+  SAMPLER input (its SAMPLER VOLUME knob sets them), otherwise with the channel you can hear, never cutting a sound
+  midway.
+- **DDJ-REV7: its own effects no longer stack with Scalpel DJ's**: The REV7 has its own effects (Beat FX) on top of
+  the software's: SHIFT + ECHO picks its own, SHIFT + SPIN Scalpel DJ's (manual p. 86). Before, in Beat FX mode, its
+  buttons also turned on Scalpel DJ's effect (two effects at once), and SHIFT + ECHO, SPIN, BRAKE or DUCK DOWN changed
+  the effect chosen in Scalpel DJ. Now, in Beat FX, the buttons, the lever and BEAT ◀ ▶ belong to the controller, and
+  Scalpel DJ's effects turn off; SHIFT + BRAKE and DUCK DOWN load the controller's effect banks, nothing else. Tried
+  with a simulated REV7.
+- **Channel on PHONO/LINE: the muted deck is no longer controlled**: A channel switched to PHONO/LINE (or to the other
+  computer) muted its deck, but START, the platter and the pads on that side still controlled it: it started silently,
+  its hot cues got set, and back on USB it was no longer where you left it. That side of the controller no longer
+  touches it (on the REV7, the pads then trigger the controller's effects, according to the manual). Tried with a
+  simulated REV7.
+- **DDJ-REV7: the mic and the mix through its USB outputs**: With the REV7, the autotune silently took the MacBook's
+  mic. The input now offers its USB pairs (1/2, 3/4, 5/6), to be set to MIC in its Setting Utility (DDJ OUTPUT tab);
+  in automatic mode, Scalpel DJ takes the one where the mic arrives on its own when you speak, and never a pair that
+  carries the music (the mix would go back through the voice). For REC, the mix is only looked for on those three
+  pairs: USB 7/8 and 9/10 always carry the sound sent to the effects. Not yet tried with a real REV7 (its sound card
+  is needed).
+- **DDJ-REV7: your hand counts as soon as the platter is up to speed**: After START, the REV7's motor takes 0.7 s to
+  reach its speed. A hand on the platter only counted after 2 to 3 s, the time it took to measure the motor again:
+  measured with a simulated REV7 that starts like the real one, a hand placed 1.3 s after START did nothing. The
+  platter is now followed as soon as it is back at the known speed, under a second after START. Tried with a simulated
+  REV7, not yet on a real one.
+- **DDJ-REV7: stopping follows the platter, without a jolt**: With the controller's START/STOP, the platter slows down
+  according to STOP TIME and the sound now follows it from the first moment, as the manual says; before, the sound
+  braked first, then sped up again when the platter took over. A pause from the screen or the keyboard, with the motor
+  still running, is no longer taken for a hand.
+- **DDJ-REV7: the TEMPO slider and the platter speed**: According to the manual, the platter speed adjusts by ±8, ±16
+  or ±50%. Scalpel DJ learns at the first TEMPO change whether the motor follows it (it needs 1.5 s, once), then
+  follows it right away: a hand and a release are seen straight after a tempo change, and the speed kept for the next
+  night keeps its tempo. SHIFT + 33 or 45 (the platter screen display) no longer changes the known speed.
+- **DDJ-REV7: when a platter doesn't turn**: The message talked about MIDI MODE, a guess. It now says what the manual
+  says: the channel's input selector on USB A or B, then START/STOP; and if the selector is on PHONO/LINE, it says so.
+
+</details>
 
 ## 1.66 BETA — 5 décembre 2026
 
