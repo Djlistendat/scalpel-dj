@@ -1,13 +1,46 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **60 versions publiées** en 31 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **61 versions publiées** en 31 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.68 BETA — 5 décembre 2026
+
+**Version BETA**, comme la 1.67. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Autotune : une voix forte n’est plus prise pour un larsen** : Un MC qui crie, sans aucun larsen, faisait «
+  attraper un larsen » : la voix baissait de 9 dB jusqu’à ce qu’on touche GAIN, un filtre se posait sur sa voix, et le
+  message disait d’éloigner le micro (mesuré avec le GAIN d’origine). Maintenant, seul un vrai larsen (une note pure
+  qui domine le micro) compte. Et la voix trop forte passe par un limiteur au lieu d’être coupée net : avant, elle
+  sortait écrêtée.
+- **Autotune : juste avec la musique, même pitchée** : L’autotune visait toujours les notes du la 440. Sans key lock,
+  à +2 % la musique monte de 34 centièmes et la voix sortait 34 centièmes plus bas qu’elle ; à +3 %, presque un quart
+  de ton à côté. Il vise maintenant les notes de la musique telle qu’elle sonne : le pitch de la platine suivie, et
+  l’accordage de chaque son (mesuré au chargement : un son qui n’est pas accordé sur le la 440 aussi).
+- **Autotune : les voix graves sont corrigées** : Sous 80 Hz, la voix n’était jamais corrigée : l’effet robot
+  disparaissait sur les notes graves d’un MC à la voix grave et en fin de phrase. Elle l’est maintenant jusqu’à 60 Hz.
+
+<details><summary>In English (December 5, 2026)</summary>
+
+BETA version, like 1.67. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **Autotune: a loud voice is no longer taken for feedback**: An MC shouting, with no feedback at all, made it “catch
+  feedback”: the voice dropped 9 dB until you touched GAIN, a filter was put on the voice, and the message said to
+  move the mic away (measured with the default GAIN). Now only real feedback (a pure tone that dominates the mic)
+  counts. And a voice that is too loud goes through a limiter instead of being cut off: before, it came out clipped.
+- **Autotune: in tune with the music, even pitched**: The autotune always aimed at the A440 notes. Without key lock,
+  at +2% the music goes up 34 cents and the voice came out 34 cents below it; at +3%, almost a quarter tone off. It
+  now aims at the notes of the music as it sounds: the pitch of the deck it follows, and each track’s tuning (measured
+  on load: a track that isn’t tuned to A440 too).
+- **Autotune: deep voices are corrected**: Below 80 Hz, the voice was never corrected: the robot effect disappeared on
+  a deep-voiced MC’s low notes and at the end of phrases. It now is, down to 60 Hz.
+
+</details>
 
 ## 1.67 BETA — 5 décembre 2026
 
