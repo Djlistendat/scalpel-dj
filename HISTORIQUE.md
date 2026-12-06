@@ -1,13 +1,54 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **61 versions publiées** en 31 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **62 versions publiées** en 32 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.69 BETA — 6 décembre 2026
+
+**Version BETA**, comme la 1.68. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Micro : le micro du Mac n’est plus pris tout seul avec une table ou une sono** : Un micro du Mac choisi chez toi
+  restait la source de la voix avec la table branchée au club : il entendait la sono et la voix y repartait (une
+  boucle). Il n’est plus pris que s’il a été choisi avec cette même sortie, et la voix prévient alors qu’il entend la
+  sono. Avec la REV7, c’est son micro qui sert.
+- **Micro : un garde-fou contre les boucles, toujours en marche** : Même anti-larsen coupé, une voix qui reste bloquée
+  au plafond est vérifiée : Scalpel DJ se tait 120 ms, et si le micro retombe, il entendait sa propre sortie. La voix
+  baisse alors de 12 dB, puis est coupée si ça continue, avec un message. Une voix qui crie n’est jamais baissée.
+  L’écho et la reverb ne dépassent plus le plafond de la voix.
+- **DDJ-REV7 : chaque plateau garde la vitesse de son moteur** : Les deux moteurs d’une REV7 ne tournent jamais tout à
+  fait à la même vitesse, et Scalpel DJ n’en gardait qu’une pour les deux : chaque plateau la réécrivait à son tour,
+  plusieurs fois par seconde, et un plateau était un instant jugé sur la vitesse de l’autre. Chacun a maintenant la
+  sienne.
+- **DDJ-REV7 : le potard SAMPLER VOLUME règle le son des samples** : Avec l’entrée SAMPLER de la REV7, Scalpel DJ
+  croyait que la table réglait elle-même le volume des samples et n’appliquait plus le potard : les samples restaient
+  au même volume. La liste MIDI officielle de la REV7 le donne au logiciel : il est appliqué comme sur la REV5.
+
+<details><summary>In English (December 6, 2026)</summary>
+
+BETA version, like 1.68. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **Mic: the Mac’s mic is no longer used on its own with a table or a PA**: A Mac mic chosen at home stayed the voice
+  source with the table plugged in at the club: it heard the PA and the voice went back into it (a loop). It is now
+  only used if it was chosen with that same output, and the voice then warns that it hears the PA. With the REV7, its
+  own mic is used.
+- **Mic: a loop safeguard, always on**: Even with anti-feedback off, a voice stuck at the ceiling is checked: Scalpel
+  DJ goes silent for 120 ms, and if the mic drops, it was hearing its own output. The voice then drops by 12 dB, and
+  is cut if it goes on, with a message. A shouting voice is never lowered. Echo and reverb no longer go over the voice
+  ceiling.
+- **DDJ-REV7: each platter keeps its own motor speed**: A REV7’s two motors never turn at exactly the same speed, and
+  Scalpel DJ kept only one for both: each platter rewrote it in turn, several times a second, and a platter was
+  briefly judged on the other one’s speed. Each now has its own.
+- **DDJ-REV7: the SAMPLER VOLUME knob sets the samples’ level**: With the REV7’s SAMPLER input, Scalpel DJ assumed the
+  table set the samples’ level itself and stopped applying the knob: samples stayed at the same level. The REV7’s
+  official MIDI list hands it to the software: it is applied as on the REV5.
+
+</details>
 
 ## 1.68 BETA — 5 décembre 2026
 
