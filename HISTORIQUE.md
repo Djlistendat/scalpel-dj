@@ -1,13 +1,145 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **62 versions publiées** en 32 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **63 versions publiées** en 34 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.70 BETA — 8 décembre 2026
+
+**Version BETA**, comme la 1.69. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **REV7 : START/STOP suit le plateau (à tester sur une vraie table)** : Sur la DDJ-REV7, START/STOP fait tourner ou
+  arrête le plateau de la table elle-même. Scalpel DJ basculait de son côté sans regarder : après une fin de morceau
+  ou une pause à l’écran, au clavier ou au téléphone, la musique repartait pendant que le plateau s’arrêtait (et la
+  main ne scratchait plus), ou le plateau tournait sans son, à chaque appui. Maintenant la platine prend l’état du
+  plateau : il s’arrête, elle s’arrête ; il part, elle part. Un arrêt par START/STOP fait suivre au son le plateau qui
+  ralentit dès l’appui, et un son chargé sur un plateau qui tourne déjà ne part plus tout seul.
+- **REV7 : plus de platine collée au plateau (à tester sur une vraie table)** : Deux cas laissaient la platine tenue
+  pour de bon, la main sur le plateau sans effet : un câble USB qui saute pendant qu’elle joue (une fois sur deux,
+  elle se figeait), et 33 ou 45 appuyé pendant qu’une main tient le plateau (le scratch ne se lâchait plus, le TEMPO
+  ne faisait plus rien, jusqu’au START/STOP suivant). La main se lâche maintenant dès que le plateau retrouve la
+  vitesse de son moteur, et un rebranchement ne laisse plus de scratch en suspens.
+- **Plateaux motorisés : une seule règle, et des messages par à-coups qui ne trompent plus (à tester sur une vraie
+  table)** : Le plateau (REV7, NS7III, Rane ONE) n’est plus jamais mené par l’écran : avant, quand le moteur audio
+  n’avait pas encore la table ou que « jog en direct » était coupé, une vieille règle prenait la main (une platine
+  mise en pause à l’écran rejouait en scratch, et une main lâchée pouvait la laisser en scratch). Et quand les
+  messages de la table arrivent par paquets (Mac occupé, USB), la pause à l’écran reste une pause, une main qui freine
+  est reconnue et son lâcher rend la lecture.
+- **CDJ et XDJ : le scratch au plateau mené par le moteur audio (à tester sur une vraie table)** : La vitesse du
+  plateau d’un lecteur en mode vinyle est lue par le moteur audio et suivie toutes les 2 ms, comme le jog de la REV5.
+  Avant, la page la reprenait toutes les 10 ms : un à-coup de l’écran se sentait sous la main. Un lecteur débranché
+  pendant un scratch rend la lecture.
+- **SYNC juste avec les sons dont le tempo change** : Avec un son dont la grille change de tempo (grille de Serato 5
+  ou grille flexible), la SYNC réglait la vitesse sur le tempo principal du son : dans un passage à un autre tempo,
+  elle ne tenait qu’à coups de recalages (11 à 13 sauts en 30 s, mesuré sur un vrai morceau à 120 puis 135 BPM).
+  Maintenant la SYNC accorde les tempos là où jouent les deux platines, et le BPM affiché est celui qu’on entend. La
+  grille flexible calculée par Scalpel annonce son vrai tempo (avant, celui de la grille fixe : un son affiché à 75
+  BPM jouait ses temps à 86,4), dans la liste comme sur la platine.
+- **SYNC : les rolls ne sont plus défaits** : Sur une platine en SYNC, un roll de 1/8 ou 1/16 était défait au bout
+  d’un quart de temps : la SYNC la recalait d’un saut hors du roll, pad toujours tenu. Et un roll, une boucle de moins
+  d’un temps ou une sortie en loop roll sur la platine qui mène faisaient sauter l’autre en rythme. Pendant un roll ou
+  une boucle, la platine qui suit est laissée tranquille ; celle qui mène ne mène que si sa boucle fait un nombre
+  entier de temps. Même règle dans le moteur du son, qui la tient même si l’écran se fige.
+- **Une erreur du son ne coupe plus tout** : Si une partie du moteur (une platine, la pré-écoute, le sampler, le
+  micro) fait une erreur interne, elle seule se tait et le reste continue de sonner ; un message le dit, avec «
+  Recharger » pour la platine (même son, même endroit). Le journal de soirée le note, comme le son que le Mac refuse
+  de garder en mémoire vive.
+- **Écran qui tombe : plus rien de coincé dans le son** : Si l’écran de Scalpel DJ tombe et revient pendant que le son
+  continue, ce que tu tenais à ce moment-là est relâché tout de suite par le moteur du son : un roll ne boucle plus
+  sans fin, un CENSOR ne joue plus à l’envers, un CUE tenu revient au point, un frein ou un levier d’effet tenu ne
+  fige plus la platine, un sample maintenu s’arrête. Et l’écran revenu reprend exactement la boucle, le tempo (un
+  glissement de tempo continue jusqu’au bout) et la sortie automatique en cours.
+- **Stems déjà calculés : prêts en 2,5 s au lieu de 6** : Les stems gardés sur le disque se relisaient l’un après
+  l’autre, puis chacun était converti : 6 à 8 s avant que le Stems EQ et les pads de stems agissent, pour un son déjà
+  séparé. Les quatre se relisent maintenant ensemble, directement au format du moteur : 2,4 à 2,7 s mesurés au lieu de
+  5,9.
+- **Télécommande : un geste tenu ne reste plus coincé** : Un CUE, un hot cue, un BEND, un roll ou un sample tenu au
+  téléphone pouvait rester tenu plusieurs minutes si le Wi-Fi décrochait : le CUE jouait, le BEND poussait la platine.
+  Maintenant le téléphone redit au Mac ce que ton doigt tient, quatre fois par seconde : sans nouvelles pendant 1,2 s,
+  le Mac relâche. Un relâchement perdu est rattrapé tout de suite. Et un téléphone qui se reconnecte ne relâche plus
+  ce qu’un autre téléphone tient, et ne laisse plus son ancienne liaison ouverte sur le Mac.
+- **Extended et Library comme dans Serato** : L’Extended range ses boutons comme celui de Serato DJ Pro : curseur de
+  pitch au bord, onglets des pads en colonne, pads, SYNC · CUE · PLAY puis les huit tailles de boucle, et le disque
+  avec KEY, SLIP, REV et Éjecter dans ses coins. Nouvelle disposition « Library » (menu des formes d’onde) : chaque
+  platine en une bande, la bibliothèque prend tout le reste. La barre de la liste suit l’ordre de Serato, et le haut
+  des crates a ses boutons « nouvelle crate » et « nouvelle crate intelligente ».
+- **Couleurs calmes partout, téléphone compris** : Le téléphone et le Studio prennent enfin les couleurs de l’app du
+  Mac (tons profonds, plus de blanc pur ni de fluo), comme les repères des transitions, la courbe de l’anti-larsen,
+  les vumètres et les potards du Stems EQ. Les boutons principaux ne sont plus des aplats blancs, Q et le glissement
+  allumés ne brillent plus, et les signes de police (✓ ★ ⋯ ▾…) sont remplacés par de vraies icônes. Les libellés
+  abrégés (« SORT. », « NIV. »…) sont écrits en entier.
+
+Et 180 autres corrections et améliorations (platines, SYNC, boucles, SLIP, stems, bibliothèque, téléchargements, téléphone) : la liste complète est dans l'app, Réglages → À propos.
+
+<details><summary>In English (December 8, 2026)</summary>
+
+BETA version, like 1.69. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **REV7: START/STOP follows the platter (to be tested on a real controller)**: On the DDJ-REV7, START/STOP spins or
+  stops the platter of the unit itself. Scalpel DJ toggled on its own side without looking: after a track ended or a
+  pause from the screen, the keyboard or the phone, the music started again while the platter stopped (and your hand
+  could no longer scratch), or the platter spun with no sound, at every press. Now the deck takes the state of the
+  platter: it stops, the deck stops; it starts, the deck starts. A stop with START/STOP makes the sound follow the
+  slowing platter from the press, and a track loaded onto a platter that is already spinning no longer starts on its
+  own.
+- **REV7: no more deck stuck to the platter (to be tested on a real controller)**: Two cases left the deck held for
+  good, your hand on the platter doing nothing: a USB cable that drops while it plays (one time in two, it froze), and
+  33 or 45 pressed while a hand holds the platter (the scratch never let go, TEMPO did nothing, until the next
+  START/STOP). The hand now lets go as soon as the platter is back at its motor speed, and reconnecting no longer
+  leaves a scratch hanging.
+- **Motorized platters: one single rule, and bursty messages no longer fool it (to be tested on a real controller)**:
+  The platter (REV7, NS7III, Rane ONE) is never driven by the screen any more: before, when the audio engine had not
+  opened the deck yet or “direct jog” was off, an old rule took over (a deck paused on screen played on in scratch,
+  and a released hand could leave it scratching). And when the deck’s messages arrive in bursts (busy Mac, USB), a
+  pause on screen stays a pause, a braking hand is recognized and letting go resumes playback.
+- **CDJ and XDJ: platter scratching driven by the audio engine (to be tested on a real controller)**: A player’s
+  platter speed in vinyl mode is read by the audio engine and followed every 2 ms, like the REV5 jog wheel. Before,
+  the page picked it up every 10 ms, so any screen hiccup could be felt under your hand. Unplugging a player
+  mid-scratch now resumes playback.
+- **SYNC holds with tracks whose tempo changes**: With a track whose beatgrid changes tempo (Serato 5 grid or flexible
+  grid), SYNC set the speed from the track's main tempo: in a section at another tempo it only held by jumping back
+  into place (11 to 13 jumps in 30 s, measured on a real track at 120 then 135 BPM). SYNC now matches tempos where
+  both decks are playing, and the displayed BPM is the one you hear. The flexible grid computed by Scalpel shows its
+  real tempo (it used to show the fixed grid's: a track shown at 75 BPM played its beats at 86.4), in the library as
+  on the deck.
+- **SYNC: rolls are no longer undone**: On a deck in SYNC, a 1/8 or 1/16 roll was undone after a quarter beat: SYNC
+  pulled it back with a jump out of the roll, pad still held. And a roll, a loop shorter than a beat or a loop-roll
+  exit on the leading deck made the other one jump in rhythm. During a roll or a loop, the following deck is left
+  alone; the leading deck only leads if its loop is a whole number of beats. Same rule in the audio engine, which
+  keeps it even if the screen freezes.
+- **A sound error no longer cuts everything**: If one part of the engine (a deck, the preview, the sampler, the mic)
+  hits an internal error, only that part goes silent and the rest keeps playing; a message says so, with “Reload” for
+  the deck (same track, same spot). The night log records it, as well as audio the Mac refuses to keep in RAM.
+- **Screen drops out: nothing left stuck in the sound**: If the Scalpel DJ screen drops out and comes back while the
+  sound keeps playing, whatever you were holding at that moment is let go right away by the sound engine: a roll no
+  longer loops forever, a CENSOR no longer plays backwards, a held CUE goes back to its point, a held brake or effect
+  lever no longer freezes the deck, a held sample stops. And the returning screen picks up exactly the loop, the tempo
+  (a tempo glide carries on to the end) and the automatic exit in progress.
+- **Already separated stems: ready in 2.5 s instead of 6**: Stems kept on disk were read back one after another, then
+  each one converted: 6 to 8 s before Stems EQ and the stem pads worked, for a track already separated. The four are
+  now read together, straight into the engine’s format: 2.4 to 2.7 s measured instead of 5.9.
+- **Phone remote: a held gesture no longer gets stuck**: A CUE, hot cue, BEND, roll or sample held on the phone could
+  stay held for several minutes if the Wi-Fi dropped: the CUE kept playing, BEND kept pushing the deck. Now the phone
+  tells the Mac what your finger is holding four times a second: with no news for 1.2 s, the Mac lets go. A lost
+  release is caught right away. And a phone that reconnects no longer releases what another phone is holding, and no
+  longer leaves its old link open on the Mac.
+- **Extended and Library like in Serato**: Extended lays out its buttons like Serato DJ Pro’s: pitch slider at the
+  edge, pad tabs in a column, pads, SYNC · CUE · PLAY then the eight loop sizes, and the platter with KEY, SLIP, REV
+  and Eject in its corners. New “Library” layout (waveform menu): each deck in one strip, the library takes all the
+  rest. The list bar follows Serato’s order, and the top of the crates has “new crate” and “new smart crate” buttons.
+- **Calm colors everywhere, phone included**: The phone and the Studio finally use the Mac app’s colors (deep tones,
+  no more pure white or neon), as do the transition markers, the feedback-suppressor curve, the meters and the Stems
+  EQ knobs. Main buttons are no longer white slabs, lit Q and glide no longer glare, and font characters (✓ ★ ⋯ ▾…)
+  are replaced by real icons. Abbreviated labels (“SORT.”, “NIV.”…) are written in full.
+
+And 180 more fixes and improvements (decks, SYNC, loops, SLIP, stems, library, downloads, phone): the full list is in the app, Settings → About.
+
+</details>
 
 ## 1.69 BETA — 6 décembre 2026
 
