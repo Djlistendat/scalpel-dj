@@ -1,13 +1,102 @@
 # Scalpel DJ — historique des versions
 
 Toutes les versions publiées, la plus récente en haut. Le projet a commencé le 18 octobre 2026 avec la 0.1 ; il est sur
-GitHub depuis le 4 novembre (0.87). Aujourd'hui : **63 versions publiées** en 34 jours, plus de 80 versions de
+GitHub depuis le 4 novembre (0.87). Aujourd'hui : **64 versions publiées** en 42 jours, plus de 80 versions de
 travail avant. Les versions qui manquent (0.88, 0.91, 0.97, 1.10, 1.20, 1.24 à 1.29, 1.31, 1.34 à 1.37, 1.40 à 1.42, 1.52, 1.62) ne sont jamais sorties seules : leurs nouveautés sont
 dans la version suivante.
 
 **English:** every release, newest first; the English notes are under « In English ».
 
 [⬇ Télécharger la dernière version](https://github.com/Djlistendat/scalpel-dj/releases/latest/download/Scalpel-DJ-Mac.zip)
+
+## 1.71 BETA — 16 décembre 2026
+
+**Version BETA**, comme la 1.70. Le paquet de l'app ne change pas : si tu as la 1.56 ou plus récente, macOS ne redemande rien.
+
+- **Téléchargements et versions** : Pour ranger un titre dans une crate, Scalpel compare le contenu entier avant de
+  masquer un doublon. Une autre version du même nom est rangée sous un nom disponible.
+- **Titres du même nom** : Deux fichiers du même nom dans des dossiers différents gardent chacun leur chemin. Dans
+  Bibliothèque Serato, vérifie les fichiers absents ou les formats non pris en charge séparément des morceaux que tu
+  peux ouvrir.
+- **Disques et recherche** : Les titres des disques absents restent trouvables sans relancer le tri par date à la
+  première lettre. Le retour d’un disque vérifie aussi les crates modifiées seules. Si la lecture est interrompue,
+  Scalpel te prévient.
+- **Relais entre deux DJ** : Quand tu passes une voie à l’autre ordinateur, Scalpel coupe cette voie et relâche les
+  gestes en cours. Au retour, tes effets restent sélectionnés et tu dois les réactiver. Vérifie la prise USB de ce Mac
+  dans Contrôleur.
+- **Automix et télécommande** : Un changement de source arrête Automix et le glissement de tempo. Le morceau resté en
+  salle garde sa vitesse. Sur le téléphone, les commandes de la voie cédée sont suspendues.
+- **Préparation et rangement** : Les ajouts rapides à une date se cumulent. Après un rangement, tu peux réessayer les
+  liens de la bibliothèque sans déplacer à nouveau les fichiers.
+- **Reprise de l’enregistrement** : Après une interruption de la fenêtre, Scalpel retrouve la prise dans le moteur. Si
+  le disque est plein, laisse l’app ouverte et libère de la place pour terminer l’écriture.
+- **Versions en lecture** : Une acapella au même minutage conserve la grille du morceau en lecture si sa grille a été
+  calculée automatiquement. Tes réglages de grille et les grilles importées restent prioritaires.
+- **Sauvegardes vérifiées** : Les médias du dossier sont contrôlés à la copie et à la relecture. La restauration
+  ajoute les projets Intro Lab absents et conserve ceux que tu as déjà modifiés.
+- **Retrouver un passage du Journal** : Clique sur un résultat pour retrouver le titre au milieu de la soirée, avec
+  les morceaux joués avant et après. Les suggestions de morceaux rarement joués arrivent pendant que tu consultes la
+  liste.
+- **Préparer une date dans Bookings** : Tu peux ajouter des titres pendant la préparation. L’analyse suit ta
+  sélection. Si le remplacement d’un flyer échoue, la fiche garde son ancienne image.
+- **Comparer les doublons** : Sur Mac, Metal compare les extraits pendant que tu consultes les groupes de titres.
+  Avant de mettre une copie annoncée identique à la corbeille, Scalpel DJ vérifie les deux fichiers en entier.
+- **Parcourir la bibliothèque** : Les filtres de Browse se préparent par étapes. Les morceaux ajoutés individuellement
+  retrouvent aussi le riddim indiqué par leur dossier.
+- **Jouer pendant la mise à jour de la grille** : Quand une grille précise existe déjà et qu’il reste à passer Beat
+  This!, le morceau peut partir tout de suite. La nouvelle mesure se fait en fond. Si tu joues déjà, la grille en
+  cours reste en place.
+- **Doubler le morceau sur l’autre platine** : Les deux platines peuvent lire le même son en mémoire. Sur Mac, si le
+  fichier et la fréquence sont les mêmes, la seconde platine reprend le décodage de la première. Chaque platine garde
+  ses propres commandes.
+- **Zoom des formes d’onde sur le Mac** : Sur les Mac compatibles, Metal prépare les niveaux de zoom. Si tu doubles un
+  titre, les deux platines partagent aussi le dessin de sa forme d’onde. Les repères et les stems restent
+  indépendants.
+- **Crates, Bookings et téléphone** : Les listes des crates intelligentes ne coupent plus le texte. Les mois des dates
+  sans flyer sont abrégés et les noms des égaliseurs ont plus de place sur les petits écrans.
+
+<details><summary>In English (December 16, 2026)</summary>
+
+BETA version, like 1.70. The app bundle doesn't change: if you have 1.56 or newer, macOS asks for nothing.
+
+- **Downloads and track versions**: When filing a track in a crate, Scalpel compares the complete files before hiding
+  a duplicate. A different version with the same name is saved under an available name.
+- **Tracks with the same name**: Two files with the same name in different folders each keep their own path. In Serato
+  Library, check missing files and unsupported formats separately from tracks you can open.
+- **Drives and search**: Tracks on disconnected drives remain searchable without sorting by date again on the first
+  keystroke. Reconnecting a drive also checks for changes to individual crates. Scalpel will tell you if the scan is
+  interrupted.
+- **Switching DJs**: When you hand a channel to the other computer, Scalpel mutes it and releases held controls. Your
+  FX selections remain available when you return. Engage them to hear them again. Check this Mac’s USB port under
+  Controller.
+- **Automix and remote control**: Changing sources stops Automix and the tempo glide. The track still playing out
+  keeps its speed. Phone controls for the channel you handed over are paused.
+- **Preparation and file moves**: Quick additions to an event are kept together. After a move, you can retry library
+  links without moving any files again.
+- **Recovering a recording**: If the window closes unexpectedly, Scalpel recovers the recording from the engine. If
+  the disk is full, keep the app open and free some space for it to finish writing.
+- **Switching versions during playback**: An acapella with matching timing and an automatically calculated beatgrid
+  uses the beatgrid of the playing track. Your grid edits and imported grids take priority.
+- **Verified backups**: Media in the backup folder is checked when copied and read back. Restoring adds missing Intro
+  Lab projects and keeps the ones you’ve already edited.
+- **Find a play in the Journal**: Click a search result to see the track in its set, with the tracks played before and
+  after it. Suggestions for rarely played tracks appear as you browse the list.
+- **Prepare a booking**: You can add tracks while preparing a gig. Analysis follows your selection. If changing a
+  flyer fails, the booking keeps its previous image.
+- **Compare duplicates**: On Mac, Metal compares audio excerpts as you browse groups of tracks. Before moving a copy
+  marked as identical to the Trash, Scalpel DJ checks both files in full.
+- **Browse your library**: Browse filters load in stages. Tracks added individually also pick up the riddim from their
+  folder name.
+- **Play while the beatgrid updates**: If a precise grid already exists and only Beat This! is pending, the track is
+  ready to play right away. Analysis runs in the background. The current beatgrid stays in place during playback.
+- **Double the track on the other deck**: Both decks can read the same audio in memory. On Mac, the second deck reuses
+  the first deck’s decoded audio when the file and sample rate match. Each deck keeps its own controls.
+- **Waveform zoom on Mac**: On supported Macs, Metal prepares waveform zoom levels. When you double a track, both
+  decks share its waveform data. Cues and stems remain independent.
+- **Crates, Bookings and phone**: Smart crate menus no longer clip text. Dates without a flyer use short month names,
+  and EQ labels have more space on small screens.
+
+</details>
 
 ## 1.70 BETA — 8 décembre 2026
 
