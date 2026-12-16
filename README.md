@@ -79,12 +79,12 @@ Ce lien donne toujours la dernière version. Les anciennes sont dans [Versions](
 
 ## Historique des versions
 
-**63 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
+**64 versions publiées depuis le 4 novembre 2026** (le projet a commencé le 18 octobre avec la 0.1). Les dernières :
 
+- **[1.71 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.71)** (16 décembre 2026) : Téléchargements et versions · Titres du même nom · Disques et recherche · Relais entre deux DJ …
 - **[1.70 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.70)** (8 décembre 2026) : REV7 : START/STOP suit le plateau · REV7 : plus de platine collée au plateau · CDJ et XDJ : le scratch au plateau mené par le moteur audio · SYNC juste avec les sons dont le tempo change · SYNC : les rolls ne sont plus défaits · Une erreur du son ne coupe plus tout · et 186 autres nouveautés
 - **[1.69 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.69)** (6 décembre 2026) : Micro : le micro du Mac n’est plus pris tout seul avec une table ou une sono · Micro : un garde-fou contre les boucles, toujours en marche · DDJ-REV7 : chaque plateau garde la vitesse de son moteur · DDJ-REV7 : le potard SAMPLER VOLUME règle le son des samples
 - **[1.68 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.68)** (5 décembre 2026) : Autotune : une voix forte n’est plus prise pour un larsen · Autotune : juste avec la musique, même pitchée · Autotune : les voix graves sont corrigées
-- **[1.67 BETA](https://github.com/Djlistendat/scalpel-dj/releases/tag/v1.67)** (5 décembre 2026) : DDJ-REV7 : SILENT CUE et TEMPO RANGE comme sur la table · Ta table donne la position de ses faders au branchement ; 1/2X et 2X pendant un roll · DDJ-REV7 : SHIFT + PITCH BEND, SHIFT + LOAD et AUTO LOOP comme dans le mode d’emploi · DDJ-REV7 : réglage précis des boucles au plateau · STOP TIME et TOUCH/BRAKE règlent leur platine seule · Table qui mixe elle-même : le sampler et la voix ne sont plus coincés sur la voie 1 · DDJ-REV7 : ses propres effets ne s’ajoutent plus à ceux de Scalpel DJ · Voie sur PHONO/LINE : la platine coupée n’est plus pilotée · DDJ-REV7 : le micro et le mix par ses sorties USB · DDJ-REV7 : la main compte dès que le plateau a démarré · DDJ-REV7 : l’arrêt suit le plateau, sans à-coup · DDJ-REV7 : le curseur TEMPO et la vitesse du plateau · DDJ-REV7 : quand un plateau ne tourne pas
 
 **[Tout l'historique, version par version →](HISTORIQUE.md)**
 
